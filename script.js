@@ -8,7 +8,7 @@
             const selectedCatKey = checkedCats[rndCat];
 
             const cat = questionsJson[selectedCatKey];
-            if (cat.length === 0) { // if cat already empty, delete it from list and continue (with next cat)
+            if (cat.length === 0) { // if cat already empty, delete it from list and continue with next rnd cat
                 checkedCats.splice(rndCat, 1);
                 continue;
             }
@@ -16,9 +16,9 @@
             const rndIndex = Math.floor(Math.random() * cat.length);
             const question = cat[rndIndex];
 
-            questionDiv.innerHTML = question;
-
+            questionDiv.innerHTML = `${question}<hr>${selectedCatKey}`;
             cat.splice(rndIndex, 1);
+
             return;
         }
 
@@ -49,9 +49,9 @@
         .then(response => response.text())
         .then(data => {
             const json = JSON.parse(data);
-            const categories = Object.keys(json);
+            const cats = Object.keys(json);
 
-            categories.forEach((name, index) => {
+            cats.forEach((name, index) => {
                 const count = json[name].length;
                 const index1 = index + 1;
                 topbarUl.insertAdjacentHTML('beforeend', `<li><input type="checkbox" name="cat_${index}" id="cat_${index}" value="${name}" checked><label for="cat_${index}" class="clickable">${index1}: ${name} (${count})</label></li>`);
