@@ -93,16 +93,10 @@
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
       <div class="nav-group">
-        @for (item of [
-        { title: 'Explore the Docs', link: 'https://angular.dev' },
-        { title: 'Learn with Tutorials', link: 'https://angular.dev/tutorials' },
-        { title: 'CLI Docs', link: 'https://angular.dev/tools/cli' },
-        { title: 'Angular Language Service', link: 'https://angular.dev/tools/language-service' },
-        { title: 'Angular DevTools', link: 'https://angular.dev/tools/devtools' },
-        ]; track item.title) {
-        <a class="nav-item" [href]="item.link" target="_blank" rel="noopener">
-          <span>{{ item.title }}</span>
-        </a>
+        @for (item of categories; track item) {
+          <a class="nav-item" [href]="item" target="_blank" rel="noopener">
+            <span>{{ item }}</span>
+          </a>
         }
       </div>
 
@@ -110,4 +104,4 @@
   </div>
 </main>
 
-<router-outlet />
+<!-- <router-outlet /> -->
