@@ -91,16 +91,16 @@
 <main class="main">
   <div class="content">
     <div class="left-side">
-      @if (questionSignal(); as question) {
+      @if (currentQuestionSignal(); as question) {
         <p>
           {{ question.value }}
           ({{ question.count }}/{{ question.category.questions.length }})
         </p>
       }
 
-      <button (click)="prevHandler()">prev</button>
-      <button (click)="randomHandler()">rnd</button>
-      <button (click)="nextHandler()">next</button>
+      <button (click)="prevHandler()" accesskey="p" title="[ALT+Shift+p]">prev</button>
+      <button (click)="randomHandler()" accesskey="r" title="[ALT+Shift+r]">rnd</button>
+      <button (click)="nextHandler()" accesskey="n" title="[ALT+Shift+n]">next</button>
 
     </div>
     <div class="divider" role="separator" aria-label="Divider"></div>
@@ -108,11 +108,11 @@
       <div class="nav-group">
         Kategorien:
         @for (item of catalogueSignal(); track item) {
-        <span class="nav-item" [ngClass]="{'nav-item-current': questionSignal()?.category?.count == item.count}">
+        <span class="nav-item" [ngClass]="{'nav-item-current': currentQuestionSignal()?.category?.count == item.count}">
           <input type="checkbox" name="question_no_{{ item.count }}" id="question_no_{{ item.count }}"
             value="question_no_{{ item.count }}" [(ngModel)]="item.selected">
           <label for="question_no_{{ item.count }}" class="clickable">
-            {{ item.count }}. - {{ item.name }}
+            {{ item.count }}. - {{ item.name }} ({{ item.questions.length }})
           </label>
         </span>
         }

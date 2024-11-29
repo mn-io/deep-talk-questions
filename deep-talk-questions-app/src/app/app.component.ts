@@ -17,13 +17,13 @@ import { CommonModule } from '@angular/common';
   standalone: true,
 })
 export class AppComponent {
-  httpClientService: HttpClientService = inject(HttpClientService);
+  private httpClientService: HttpClientService = inject(HttpClientService);
 
   catalogueSignal: Signal<QuestionsCataloque>;
-  questionSignal = signal<Question | null>(null);
+  currentQuestionSignal = signal<Question | null>(null);
 
-  currentQuestion = 0;
-  currentCategory = 0;
+  private currentCategoryIndex = 0;
+  private currentQuestionIndex = 0;
 
   constructor() {
     this.catalogueSignal = this.httpClientService.getCataloque();
@@ -31,25 +31,37 @@ export class AppComponent {
   }
 
   onEffect() {
-    const question = this.catalogueSignal()[this.currentCategory]?.questions[this.currentQuestion];
-    console.log("signal", this.catalogueSignal()[this.currentCategory])
-    this.questionSignal.set(question)
+    const question = this.catalogueSignal()[this.currentCategoryIndex]?.questions[this.currentQuestionIndex];
+    //console.log("signal", this.catalogueSignal()[this.currentCategory])
+    if(question) {
+      question.asked = true;
+      this.currentQuestionSignal.set(question)  
+    }
   }
 
   nextHandler() {
-    this.currentQuestion++;
-    console.log("next", this.currentQuestion);
+    const questionsLengthPerCategory = this.currentQuestionSignal()?.category.questions.length || 0
+    let nextCategoryIndex = this.currentCategoryIndex;
+    let nextQuestionIndex = this.currentQuestionIndex+1;
+    if(nextQuestionIndex >= questionsLengthPerCategory) {
+      nextQuestionIndex = 0;
+      nextCategoryIndex++; //TODO: next available category
+    }
+    this.currentCategoryIndex = nextCategoryIndex;
+    this.currentQuestionIndex = nextQuestionIndex;
+
+    console.log("next", this.currentQuestionIndex);
     this.onEffect();
   }
 
   randomHandler() {
-    console.log("rnd", this.currentQuestion);
+    console.log("rnd", this.currentQuestionIndex);
     this.onEffect();
   }
 
   prevHandler() {
-    this.currentQuestion--;
-    console.log("prev", this.currentQuestion);
+    this.currentQuestionIndex--;
+    console.log("prev", this.currentQuestionIndex);
     this.onEffect();
   }
 }
