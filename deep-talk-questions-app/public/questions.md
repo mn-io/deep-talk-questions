@@ -1,6 +1,6 @@
 ## Zwischenmenschliches und Beziehungen
 - Was können wir (Menschen oder Paare) voneinander lernen?
-- Wie siehteine glückliche und gesunde Beziehung aus?
+- Wie sieht eine glückliche und gesunde Beziehung aus?
 - Wie kann man eine Beziehung stärken?
 - Welche Dinge halten eine Beziehung auch im Alltag spannend?
 - Was ist das Schwierigste an einer Beziehung?

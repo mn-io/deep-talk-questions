@@ -12,8 +12,6 @@ export class HttpClientService {
     http.get('/questions.md', { responseType: 'text' }).subscribe(markdown => {
       const catalogue = HttpClientService.parseMarkdown(markdown);
       this.catalogueSignal.set(catalogue);
-
-      console.log(catalogue)
     });
   }
 
