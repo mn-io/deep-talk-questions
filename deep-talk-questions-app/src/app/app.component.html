@@ -93,10 +93,13 @@
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
       <div class="nav-group">
-        @for (item of categories; track item) {
-          <a class="nav-item" [href]="item" target="_blank" rel="noopener">
-            <span>{{ item }}</span>
-          </a>
+        @for (item of catalogueSignal(); track item) {
+        <span class="nav-item">
+          <input type="checkbox" name="{{ item.name }}" id="{{ item.id }}" value="{{ item.name }}" [checked]="item.selected">
+          <label for="{{ item.id }}" class="clickable">
+            {{ item.name }}
+          </label>
+        </span>
         }
       </div>
 
