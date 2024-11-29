@@ -13,3 +13,9 @@ https://eu-central-1.console.aws.amazon.com/s3/buckets/deep-talk-questions-e1abd
 
 - fix layout with overlay bar
 - add question no/total
+- reset button + local storage
+- vor und zurück
+- rnd an aus
+- select all/none
+- parse markdown
+- see all questions
