@@ -1,27 +1,29 @@
 import { Component, effect, inject, Signal, signal } from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import { HttpClientService } from '../services/http-client.service';
-import { QuestionsCataloque } from '../services/Questions.interface';
+import { Question, QuestionsCataloque } from '../services/Questions.interface';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   imports: [
     // RouterOutlet,
+    FormsModule,
+    CommonModule,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   standalone: true,
 })
 export class AppComponent {
-  title = 'deep talk questions';
+  httpClientService: HttpClientService = inject(HttpClientService);
 
   catalogueSignal: Signal<QuestionsCataloque>;
-  httpClientService: HttpClientService = inject(HttpClientService);
+  questionSignal = signal<Question | null>(null);
 
   currentQuestion = 0;
   currentCategory = 0;
-
-  questionSignal = signal<String>("");
 
   constructor() {
     this.catalogueSignal = this.httpClientService.getCataloque();
@@ -30,16 +32,24 @@ export class AppComponent {
 
   onEffect() {
     const question = this.catalogueSignal()[this.currentCategory]?.questions[this.currentQuestion];
-    console.log("signal", question)
+    console.log("signal", this.catalogueSignal()[this.currentCategory])
     this.questionSignal.set(question)
-    this.currentQuestion++;
   }
 
-  // nextQuestion() : String {
-  //   return this.catalogueSignal()
-  // }
+  nextHandler() {
+    this.currentQuestion++;
+    console.log("next", this.currentQuestion);
+    this.onEffect();
+  }
 
-  // previousQuestion() : String {
+  randomHandler() {
+    console.log("rnd", this.currentQuestion);
+    this.onEffect();
+  }
 
-  // }
+  prevHandler() {
+    this.currentQuestion--;
+    console.log("prev", this.currentQuestion);
+    this.onEffect();
+  }
 }

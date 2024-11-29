@@ -23,8 +23,9 @@ export class HttpClientService {
     const lines = markdown.split('\n');
     const categories: Category[] = [];
     let currentCategory: Category | null = null;
-  
-    let idCounter = 1;
+
+    let categoryCounter = 1;
+    let questionCounter = 1;
 
     for (let line of lines) {
       line = line.trim();
@@ -36,18 +37,26 @@ export class HttpClientService {
           name: line.replace(/^#+/, '').trim(),
           selected: true,
           questions: [],
-          id: idCounter,
+          count: categoryCounter,
         };
-        idCounter++;
+        categoryCounter++;
+        questionCounter = 1;
       } else if (line.startsWith('-') && currentCategory) {
-        currentCategory.questions.push(line.slice(1).trim());
+        const question = {
+          value: line.slice(1).trim(),
+          asked: false,
+          count: questionCounter,
+          category: currentCategory,
+        }
+        questionCounter++;
+        currentCategory.questions.push(question);
       }
     }
-  
+
     if (currentCategory) {
       categories.push(currentCategory);
     }
-  
+
     return categories;
   }
 }
