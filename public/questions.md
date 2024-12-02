@@ -8,11 +8,10 @@
 - Welche Werte sind dir in einer Beziehung am wichtigsten?
 - Was ist der beste Beziehungstipp, den du je erhalten hast?
 - Welche Rolle nimmst du in einer Beziehung ein?
-- Was kann ein Parter machen, das du als wirklich lieb und rücksichtsvoll empfindest?
+- Was kann ein Partner machen, das du als wirklich lieb und rücksichtsvoll empfindest?
 
 - Sollten Paare immer zusammen wohnen?
 - Wie wichtig ist es für das Individuum in einer Beziehung, die eigene Identität zu wahren?
-- Sollten Paare alle Dinge miteinander teilen sollten oder benötigt jeder Mensch eine gewisse Privatsphäre?
 - Wie viel Raum oder Zeit alleine sollten Menschen in einer Beziehung einander geben?
 
 - In welchen Bereichen ergänzen sich Charaktereigenschaften? Z.B.: Einer ist zu vorschnell, der andere zu vorsichtig, sodass man einander gut ausgleicht.
@@ -63,7 +62,7 @@
 - Worin wärst du gerne besser?
 - Wie gut kannst du Leute lesen?
 - Was hast du von deiner letzten Beziehung gelernt?
-- Wann bist du am meisten \"du\"?
+- Wann bist du am meisten "du"?
 - Was beruhigt dich am meisten?
 - Welche Frage sollten Menschen häufiger stellen?
 - Wann fühlst du dich richtig in deinem Element?
@@ -74,13 +73,13 @@
 - Glaubst du, du bist eine selbstbewusste Person?
 - Glaubst du, dass die Leute eher auf dich herabsehen oder zu dir aufschauen?
 - Wie oft änderst du deine Meinung oder die Sicht auf die Welt?
-- Bist du von starken und selbstbewussen Frauen/Männern eingeschüchtert?
+- Bist du von starken und selbstbewussten Frauen/Männern eingeschüchtert?
 - Welcher Teil von dir als Person braucht noch eine Menge Arbeit?
 - Wie kann man sich am besten verbessern?
 
 ## Ziele und Träume
 - Wo lebst du lieber und warum: am Land, in einer Kleinstadt oder einer Großstadt?
-- Könntest du Dir vorstellen auszuwandern?
+- Könntest du dir vorstellen auszuwandern?
 
 - Was erwartest du dir vom Leben? Was sind deine wichtigsten Lebensziele?
 
@@ -116,7 +115,7 @@
 
 ## Weltanschauung und Werte
 - Glaubst du an Astrologie oder Übernatürliches?
-- Was denkst du passiert nach dem Tod?
+- Was denkst du, passiert nach dem Tod?
 - Glaubst du, dass die Welt besser oder schlechter wird?
 - Glaubst du an Glück und Pech?
 - Warum ist die Scheidungsrate heute deutlich höher als früher?
@@ -134,7 +133,7 @@
 ## Kindheit und Familie
 - Wie bewertest du die Beziehung deiner Eltern?
 - Kinder sind häufig ihren Eltern sehr ähnlich. Wie unterscheidest du dich aber von ihnen? Und auf welche Weise wärst du gern mehr wie sie?
-- Wie \"normal\" war deine Familie im traditionellen Sinn?
+- Wie "normal" war deine Familie im traditionellen Sinn?
 - Welche Erziehungsfehler gibt es?
 - Wie erzieht man Kinder am besten?
 - Was glaubst du, ist wichtiger: Dass sich ein Paar mit Kindern mehr auf die Kinder oder mehr auf sich selbst konzentriert?
@@ -193,7 +192,7 @@
 - Wechselt euch ab, jeweils 5 positive Eigenschaften eures Gegenübers aufzuzählen.
 - Wie nahe und warmherzig ist deine Familie? Glaubst du, dass deine Kindheit glücklicher war, als die anderer Menschen?
 - Wie ist die Beziehung zu deiner Mutter?
-- Macht jeweils 3 wahre Aussagen, die \"wir\" beinhalten. Beispielsweise: \"Wir sind beide in diesem Raum und fühlen...\"
+- Macht jeweils 3 wahre Aussagen, die "wir" beinhalten. Beispielsweise: "Wir sind beide in diesem Raum und fühlen ..."
 - Vervollständige diesen Satz: Ich wünschte ich hätte jemanden, mit dem ich ... teilen kann.
 - Wenn du ein enger Freund deines Gegenübers werden solltest, was wäre wichtig für sie oder ihn über dich zu wissen?
 - Sag deinem Gegenüber, was du an ihm oder ihr magst. Sei dabei sehr ehrlich und sag etwas, dass du wahrscheinlich nicht zu jemandem, den du gerade getroffen hast, sagen würdest.

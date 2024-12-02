@@ -111,13 +111,11 @@ export class AppComponent {
   }
 
   randomAllHandler() {
-    const questionPool = [];
     const catalogue = this.catalogueSignal();
-
-    for (const category of catalogue) {
-      const questionPoolForCurrentCategory = category.questions.filter((question) => !question.asked) || [];
-      questionPool.push(...questionPoolForCurrentCategory);
-    }
+    const questionPool = catalogue
+      .filter(value => value.selected)
+      .map(value => value.questions.filter((question) => !question.asked))
+      .flat();
 
     if (questionPool.length === 0) {
       return;
