@@ -32,25 +32,33 @@ export class AppComponent {
 
   onEffect() {
     const question = this.catalogueSignal()[this.currentCategoryIndex]?.questions[this.currentQuestionIndex];
-    //console.log("signal", this.catalogueSignal()[this.currentCategory])
-    if(question) {
+    if (question) {
       question.asked = true;
-      this.currentQuestionSignal.set(question)  
+      this.currentQuestionSignal.set(question)
     }
   }
 
   nextHandler() {
     const questionsLengthPerCategory = this.currentQuestionSignal()?.category.questions.length || 0
     let nextCategoryIndex = this.currentCategoryIndex;
-    let nextQuestionIndex = this.currentQuestionIndex+1;
-    if(nextQuestionIndex >= questionsLengthPerCategory) {
+    let nextQuestionIndex = this.currentQuestionIndex + 1;
+    if (nextQuestionIndex >= questionsLengthPerCategory) {
       nextQuestionIndex = 0;
-      nextCategoryIndex++; //TODO: next available category
+      nextCategoryIndex++;
+      const catalogue = this.catalogueSignal()
+
+      while (nextCategoryIndex < catalogue.length) {
+        if(catalogue[nextCategoryIndex].selected) {
+          break;
+        } else {
+          nextCategoryIndex++;
+        }
+      }
     }
     this.currentCategoryIndex = nextCategoryIndex;
     this.currentQuestionIndex = nextQuestionIndex;
 
-    console.log("next", this.currentQuestionIndex);
+    console.log("next",  this.currentCategoryIndex, this.currentQuestionIndex);
     this.onEffect();
   }
 
