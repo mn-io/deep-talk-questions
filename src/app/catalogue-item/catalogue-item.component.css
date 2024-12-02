@@ -1,0 +1,19 @@
+.category {
+  display: flex;
+  align-items: left;
+  font-style: normal;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.current {
+  font-weight: bold;
+}
+
+.questions-collapsed {
+  display: none;
+}
+
+.question-asked {
+  font-style: italic;
+}

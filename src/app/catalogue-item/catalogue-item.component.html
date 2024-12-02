@@ -1,12 +1,22 @@
-<span class="nav-item"
-      [ngClass]="{'nav-item-current': currentCategoryCount() === category().count}">
-          <input type="checkbox"
-                 name="question_no_{{ category().count }}"
-                 id="question_no_{{ category().count }}"
-                 value="question_no_{{ category().count }}"
-                 [(ngModel)]="category().selected"
-          >
-          <label for="question_no_{{ category().count }}">
-            {{ category().count }}. - {{ category().name }} ({{ category().questions.length }})
-          </label>
-</span>
+<div class="category"
+     [ngClass]="{'current': currentCategoryCount() === category().count}">
+  <input type="checkbox"
+         name="question_no_{{ category().count }}"
+         id="question_no_{{ category().count }}"
+         value="question_no_{{ category().count }}"
+         [(ngModel)]="category().selected"
+  >
+  <label for="question_no_{{ category().count }}">
+    {{ category().count }}. - {{ category().name }}
+    ({{ notAskedCount() }}/{{ category().questions.length }})
+  </label>
+  <div (click)="collapseHandler()">collapse</div>
+
+  <ul [ngClass]="{'questions-collapsed': collapsed()}">
+    @for (question of category().questions; track question) {
+      <li [ngClass]="{'question-asked': question.asked}">{{ question.value }}
+        ({{ question.count }}/{{ question.category.questions.length }})
+      </li>
+    }
+  </ul>
+</div>

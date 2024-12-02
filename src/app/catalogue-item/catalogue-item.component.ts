@@ -1,5 +1,5 @@
-import { Component, input, numberAttribute } from '@angular/core';
-import {Category} from '../../services/Questions.interface';
+import {Component, input, DoCheck, signal, computed} from '@angular/core';
+import {Category, Question} from '../../services/Questions.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 
@@ -13,7 +13,21 @@ import {CommonModule} from '@angular/common';
   styleUrl: './catalogue-item.component.css',
   standalone: true,
 })
-export class CatalogueItemComponent {
+export class CatalogueItemComponent implements DoCheck {
   category = input.required<Category>();
-  currentCategoryCount = input(0, { transform: numberAttribute });
+  currentCategoryCount = input.required<number>(); //TOOD: rename
+
+  collapsed = signal(true);
+
+  ngDoCheck(): void {
+    console.log(this.collapsed());
+  }
+
+  collapseHandler() {
+    this.collapsed.set(!this.collapsed())
+  }
+
+  notAskedCount() {
+    return this.category().questions.filter(question => !question.asked).length;
+  }
 }

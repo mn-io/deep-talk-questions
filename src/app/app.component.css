@@ -58,18 +58,6 @@ main {
   flex-wrap: wrap;
 }
 
-.nav-item {
-  display: flex;
-  align-items: left;
-  font-style: normal;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.nav-item-current {
-  font-weight: bold;
-}
-
 @media screen and (max-width: 650px) {
   .content {
     flex-direction: column;

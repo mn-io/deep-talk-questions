@@ -1,4 +1,4 @@
-import {Component, effect, inject, Signal, signal} from '@angular/core';
+import {Component, DoCheck, effect, inject, Signal, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import {HttpClientService} from '../services/http-client.service';
 import {Question, QuestionsCatalogue} from '../services/Questions.interface';
@@ -18,7 +18,7 @@ import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component'
   styleUrl: './app.component.css',
   standalone: true,
 })
-export class AppComponent {
+export class AppComponent implements DoCheck {
   private httpClientService: HttpClientService = inject(HttpClientService);
 
   catalogueSignal: Signal<QuestionsCatalogue>;
@@ -133,5 +133,9 @@ export class AppComponent {
   private getQuestion(categoryCount: number, questionCount: number) {
     console.log("question:", categoryCount, questionCount);
     return this.catalogueSignal()[categoryCount]?.questions[questionCount];
+  }
+
+  ngDoCheck(): void {
+  //  console.log(this.currentQuestionSignal()?.category?.count)
   }
 }
