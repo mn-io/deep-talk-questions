@@ -12,9 +12,12 @@
   </label>
   <div (click)="collapseHandler()">collapse</div>
 
+<!--  TODO: track with id only? -->
   <ul [ngClass]="{'questions-collapsed': collapsed()}">
     @for (question of category().questions; track question) {
-      <li [ngClass]="{'question-asked': question.asked}">{{ question.value }}
+      <li [ngClass]="{'question-asked': question.asked}"
+      (click)="selectQuestion(question)">
+        {{ question.value }}
         ({{ question.count }}/{{ question.category.questions.length }})
       </li>
     }

@@ -1,4 +1,4 @@
-import {Component, input, DoCheck, signal, computed} from '@angular/core';
+import {Component, input, DoCheck, signal, computed, Output, EventEmitter} from '@angular/core';
 import {Category, Question} from '../../services/Questions.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -15,12 +15,14 @@ import {CommonModule} from '@angular/common';
 })
 export class CatalogueItemComponent implements DoCheck {
   category = input.required<Category>();
-  currentCategoryCount = input.required<number>(); //TOOD: rename
+  currentCategoryCount = input.required<number>(); //TODO: rename
+
+  @Output() questionSelectEvent = new EventEmitter<any>();
 
   collapsed = signal(true);
 
   ngDoCheck(): void {
-    console.log(this.collapsed());
+    //console.log(this.collapsed()); //TODO: remove impls of this one
   }
 
   collapseHandler() {
@@ -30,4 +32,15 @@ export class CatalogueItemComponent implements DoCheck {
   notAskedCount() {
     return this.category().questions.filter(question => !question.asked).length;
   }
+
+  selectQuestion(question: Question) {
+    this.questionSelectEvent.emit({
+      categoryCount: this.category().count,
+      questionCount: question.count,
+    });
+  }
+}
+export interface SelectQuestionEvent {
+  categoryCount: number;
+  questionCount: number;
 }

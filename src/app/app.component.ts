@@ -4,7 +4,7 @@ import {HttpClientService} from '../services/http-client.service';
 import {Question, QuestionsCatalogue} from '../services/Questions.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
-import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
+import {CatalogueItemComponent, SelectQuestionEvent} from './catalogue-item/catalogue-item.component';
 
 @Component({
   selector: 'app-root',
@@ -136,6 +136,12 @@ export class AppComponent implements DoCheck {
   }
 
   ngDoCheck(): void {
-  //  console.log(this.currentQuestionSignal()?.category?.count)
+    //  console.log(this.currentQuestionSignal()?.category?.count)
+  }
+
+  handleSelectQuestionEvent($event: SelectQuestionEvent) {
+    this.currentCategoryIndex = $event.categoryCount - 1;
+    this.currentQuestionIndex = $event.questionCount - 1;
+    this.onEffect();
   }
 }

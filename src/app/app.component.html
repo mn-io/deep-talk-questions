@@ -19,7 +19,11 @@
       <div class="nav-group">
         Kategorien:
         @for (item of catalogueSignal(); track item) {
-            <app-catalogue-item [category]=item [currentCategoryCount]="currentQuestionSignal()?.category?.count ?? 0">
+            <app-catalogue-item
+              [category]=item
+              [currentCategoryCount]="currentQuestionSignal()?.category?.count ?? 0"
+              (questionSelectEvent)="handleSelectQuestionEvent($event)"
+            >
             </app-catalogue-item>
         }
       </div>
