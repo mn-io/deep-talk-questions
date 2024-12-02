@@ -1,11 +1,11 @@
-export interface  Question {
+export interface Question {
   value: string;
   asked: boolean;
   count: number;
   category: Category;
 }
 
-export interface  Category {
+export interface Category {
   name: string;
   selected: boolean;
   questions: Question[];

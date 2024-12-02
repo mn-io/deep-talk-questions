@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, Signal, signal } from '@angular/core';
-import { Category, QuestionsCataloque } from './Questions.interface'
+import {HttpClient} from '@angular/common/http';
+import {Injectable, Signal, signal} from '@angular/core';
+import {Category, QuestionsCataloque} from './Questions.interface'
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +9,7 @@ export class HttpClientService {
   catalogueSignal = signal<QuestionsCataloque>([]);
 
   constructor(private http: HttpClient) {
-    http.get('/questions.md', { responseType: 'text' }).subscribe(markdown => {
+    http.get('/questions.md', {responseType: 'text'}).subscribe(markdown => {
       const catalogue = HttpClientService.parseMarkdown(markdown);
       this.catalogueSignal.set(catalogue);
     });

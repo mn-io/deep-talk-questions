@@ -1,9 +1,9 @@
-import { Component, effect, inject, Signal, signal } from '@angular/core';
+import {Component, effect, inject, Signal, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
-import { HttpClientService } from '../services/http-client.service';
-import { Question, QuestionsCataloque } from '../services/Questions.interface';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import {HttpClientService} from '../services/http-client.service';
+import {Question, QuestionsCataloque} from '../services/Questions.interface';
+import {FormsModule} from '@angular/forms';
+import {CommonModule} from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -31,7 +31,7 @@ export class AppComponent {
   }
 
   onEffect() {
-    const question = this.catalogueSignal()[this.currentCategoryIndex]?.questions[this.currentQuestionIndex];
+    const question = this.getQuestion(this.currentCategoryIndex, this.currentQuestionIndex);
     if (question) {
       question.asked = true;
       this.currentQuestionSignal.set(question)
@@ -39,27 +39,59 @@ export class AppComponent {
   }
 
   nextHandler() {
-    const questionsLengthPerCategory = this.currentQuestionSignal()?.category.questions.length || 0
-    let nextCategoryIndex = this.currentCategoryIndex;
-    let nextQuestionIndex = this.currentQuestionIndex + 1;
-    if (nextQuestionIndex >= questionsLengthPerCategory) {
-      nextQuestionIndex = 0;
-      nextCategoryIndex++;
-      const catalogue = this.catalogueSignal()
+    const question = this.currentQuestionSignal();
+    const currentCategoryQuestionsLength = question?.category.questions.length || 0;
 
-      while (nextCategoryIndex < catalogue.length) {
-        if(catalogue[nextCategoryIndex].selected) {
-          break;
-        } else {
-          nextCategoryIndex++;
-        }
-      }
+    if (this.currentQuestionIndex + 1 <= currentCategoryQuestionsLength) {
+      this.currentQuestionIndex++;
+      this.onEffect();
+      return;
     }
-    this.currentCategoryIndex = nextCategoryIndex;
-    this.currentQuestionIndex = nextQuestionIndex;
 
-    console.log("next",  this.currentCategoryIndex, this.currentQuestionIndex);
-    this.onEffect();
+    const catalogue = this.catalogueSignal()
+    const categoriesLength = catalogue.length;
+
+    if (this.currentCategoryIndex >= categoriesLength) {
+      return;
+    }
+
+    let currentCategoryIndex = this.currentCategoryIndex + 1;
+    while (currentCategoryIndex < categoriesLength) {
+      if (catalogue[currentCategoryIndex].selected) {
+        this.currentQuestionIndex = 0;
+        this.currentCategoryIndex = currentCategoryIndex;
+        this.onEffect();
+        return;
+      }
+      currentCategoryIndex = currentCategoryIndex + 1;
+    }
+  }
+
+  prevHandler() {
+    const question = this.currentQuestionSignal();
+    const currentCategoryQuestionsLength = question?.category.questions.length || 0;
+
+    if (this.currentQuestionIndex - 1 >= 0) {
+      this.currentQuestionIndex--;
+      this.onEffect();
+      return;
+    }
+
+    if (this.currentCategoryIndex <= 0) {
+      return;
+    }
+
+    const catalogue = this.catalogueSignal()
+    let currentCategoryIndex = this.currentCategoryIndex - 1;
+    while (currentCategoryIndex >= 0) {
+      if (catalogue[currentCategoryIndex].selected) {
+        this.currentQuestionIndex = catalogue[currentCategoryIndex]?.questions.length - 1 || 0;
+        this.currentCategoryIndex = currentCategoryIndex;
+        this.onEffect();
+        return;
+      }
+      currentCategoryIndex = currentCategoryIndex - 1;
+    }
   }
 
   randomHandler() {
@@ -67,9 +99,13 @@ export class AppComponent {
     this.onEffect();
   }
 
-  prevHandler() {
-    this.currentQuestionIndex--;
-    console.log("prev", this.currentQuestionIndex);
+  randomAllHandler() {
+    console.log("rnd", this.currentQuestionIndex);
     this.onEffect();
+  }
+
+  private getQuestion(categoryCount: number, questionCount: number) {
+    console.log("question:", categoryCount, questionCount);
+    return this.catalogueSignal()[categoryCount]?.questions[questionCount];
   }
 }
