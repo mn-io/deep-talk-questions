@@ -12,4 +12,4 @@ export interface Category {
   count: number;
 }
 
-export type QuestionsCataloque = Category[];
+export type QuestionsCatalogue = Category[];

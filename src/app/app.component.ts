@@ -1,7 +1,7 @@
 import {Component, effect, inject, Signal, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import {HttpClientService} from '../services/http-client.service';
-import {Question, QuestionsCataloque} from '../services/Questions.interface';
+import {Question, QuestionsCatalogue} from '../services/Questions.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 
@@ -19,14 +19,14 @@ import {CommonModule} from '@angular/common';
 export class AppComponent {
   private httpClientService: HttpClientService = inject(HttpClientService);
 
-  catalogueSignal: Signal<QuestionsCataloque>;
+  catalogueSignal: Signal<QuestionsCatalogue>;
   currentQuestionSignal = signal<Question | null>(null);
 
   private currentCategoryIndex = 0;
   private currentQuestionIndex = 0;
 
   constructor() {
-    this.catalogueSignal = this.httpClientService.getCataloque();
+    this.catalogueSignal = this.httpClientService.getCatalogue();
     effect(this.onEffect.bind(this));
   }
 
@@ -95,12 +95,38 @@ export class AppComponent {
   }
 
   randomHandler() {
-    console.log("rnd", this.currentQuestionIndex);
+    const question = this.currentQuestionSignal();
+
+    // noinspection TypeScriptValidateTypes - bug in IntelliJ
+    const questionPool = question?.category.questions.filter((question) => !question.asked) || [];
+
+    if (questionPool.length === 0) {
+      return;
+    }
+    const randomIndex = Math.floor(Math.random() * questionPool.length);
+    const randomQuestion = questionPool[randomIndex];
+
+    this.currentQuestionIndex = randomQuestion.count - 1;
     this.onEffect();
   }
 
   randomAllHandler() {
-    console.log("rnd", this.currentQuestionIndex);
+    const questionPool = [];
+    const catalogue = this.catalogueSignal();
+
+    for (const category of catalogue) {
+      const questionPoolForCurrentCategory = category.questions.filter((question) => !question.asked) || [];
+      questionPool.push(...questionPoolForCurrentCategory);
+    }
+
+    if (questionPool.length === 0) {
+      return;
+    }
+    const randomIndex = Math.floor(Math.random() * questionPool.length);
+    const randomQuestion = questionPool[randomIndex];
+
+    this.currentQuestionIndex = randomQuestion.count - 1;
+    this.currentCategoryIndex = randomQuestion.category.count - 1;
     this.onEffect();
   }
 

@@ -1,12 +1,12 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable, Signal, signal} from '@angular/core';
-import {Category, QuestionsCataloque} from './Questions.interface'
+import {Category, QuestionsCatalogue} from './Questions.interface'
 
 @Injectable({
   providedIn: 'root'
 })
 export class HttpClientService {
-  catalogueSignal = signal<QuestionsCataloque>([]);
+  catalogueSignal = signal<QuestionsCatalogue>([]);
 
   constructor(private http: HttpClient) {
     http.get('/questions.md', {responseType: 'text'}).subscribe(markdown => {
@@ -15,11 +15,11 @@ export class HttpClientService {
     });
   }
 
-  getCataloque(): Signal<QuestionsCataloque> {
+  getCatalogue(): Signal<QuestionsCatalogue> {
     return this.catalogueSignal;
   }
 
-  static parseMarkdown(markdown: String): QuestionsCataloque {
+  static parseMarkdown(markdown: String): QuestionsCatalogue {
     const lines = markdown.split('\n');
     const categories: Category[] = [];
     let currentCategory: Category | null = null;
