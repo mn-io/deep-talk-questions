@@ -4,6 +4,7 @@ import {HttpClientService} from '../services/http-client.service';
 import {Question, QuestionsCatalogue} from '../services/Questions.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
+import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,7 @@ import {CommonModule} from '@angular/common';
     // RouterOutlet,
     FormsModule,
     CommonModule,
+    CatalogueItemComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',

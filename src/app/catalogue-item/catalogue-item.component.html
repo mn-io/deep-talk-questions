@@ -1,0 +1,12 @@
+<span class="nav-item"
+      [ngClass]="{'nav-item-current': currentCategoryCount() === category().count}">
+          <input type="checkbox"
+                 name="question_no_{{ category().count }}"
+                 id="question_no_{{ category().count }}"
+                 value="question_no_{{ category().count }}"
+                 [(ngModel)]="category().selected"
+          >
+          <label for="question_no_{{ category().count }}">
+            {{ category().count }}. - {{ category().name }} ({{ category().questions.length }})
+          </label>
+</span>

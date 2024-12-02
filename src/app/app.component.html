@@ -19,18 +19,7 @@
       <div class="nav-group">
         Kategorien:
         @for (item of catalogueSignal(); track item) {
-          <span class="nav-item"
-                [ngClass]="{'nav-item-current': currentQuestionSignal()?.category?.count == item.count}">
-          <input type="checkbox"
-                 name="question_no_{{ item.count }}"
-                 id="question_no_{{ item.count }}"
-                 value="question_no_{{ item.count }}"
-                 [(ngModel)]="item.selected"
-          >
-          <label for="question_no_{{ item.count }}">
-            {{ item.count }}. - {{ item.name }} ({{ item.questions.length }})
-          </label>
-        </span>
+            <app-catalogue-item [category]=item currentCategoryCount=currentQuestionSignal()?.category?.count></app-catalogue-item>
         }
       </div>
     </div>
