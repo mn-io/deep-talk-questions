@@ -1,6 +1,10 @@
 import {HttpClient} from '@angular/common/http';
-import {Injectable, Signal, signal} from '@angular/core';
+import {effect, Injectable, Signal, signal} from '@angular/core';
 import {Category, QuestionsCatalogue} from './Questions.interface'
+import {sha256} from 'js-sha256';
+
+const LOCALSTORAGE_KEY_SHA = "sha.questions";
+const LOCALSTORAGE_KEY_DATA = "data.questions";
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +14,24 @@ export class HttpClientService {
 
   constructor(private http: HttpClient) {
     http.get('/questions.md', {responseType: 'text'}).subscribe(markdown => {
+      const sha = sha256(markdown)
+      const existingSha = localStorage.getItem(LOCALSTORAGE_KEY_SHA);
+      const existingCatalogue = localStorage.getItem(LOCALSTORAGE_KEY_DATA);
+
+      if(existingSha === sha && !!existingCatalogue) {
+        console.log("use existing data")
+        this.catalogueSignal.set(JSON.parse(existingCatalogue));
+        return;
+      }
+
+      console.log("parse new data")
+      localStorage.setItem(LOCALSTORAGE_KEY_SHA, sha);
       const catalogue = HttpClientService.parseMarkdown(markdown);
       this.catalogueSignal.set(catalogue);
+    });
+
+    effect(() => {
+      localStorage.setItem(LOCALSTORAGE_KEY_DATA, JSON.stringify(this.catalogueSignal()));
     });
   }
 
