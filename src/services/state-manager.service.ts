@@ -166,7 +166,6 @@ export class StateManager {
     while (currentCategoryIndex >= 0) {
       if (s.catalogue[currentCategoryIndex].selected) {
 
-        //TODO: update directly
         this.stateSignal.update(cs => ({
           ...cs,
           currentQuestionIndex: s.catalogue[currentCategoryIndex]?.questions.length - 1 || 0,
@@ -179,38 +178,48 @@ export class StateManager {
     }
   }
 
+  //TODO: disable button if cat is empty
   setNextRandom() {
     const questionPool = this.getCurrentCategoryState().questions.filter((question) => !question.asked) || [];
 
     if (questionPool.length === 0) {
       return;
     }
+
     const randomIndex = Math.floor(Math.random() * questionPool.length);
     const randomQuestion = questionPool[randomIndex];
 
     this.stateSignal.update(cs => ({
       ...cs,
-      currentQuestionIndex: randomQuestion.index - 1,
+      currentQuestionIndex: randomQuestion.index,
     }));
   }
 
   setNextRandomFromAll() {
-    const questionPool = this.stateSignal().catalogue
-      .filter(value => value.selected)
-      .map(value => value.questions.filter((question) => !question.asked))
-      .flat();
+    const pool = this.stateSignal().catalogue
+      .filter(categoryState => categoryState.selected)
+      .map(categoryState => ({
+        index: categoryState.index,
+        questions: categoryState.questions.filter((question) => !question.asked)
+      }))
+      .filter(categoryState => categoryState.questions.length > 0)
 
-    if (questionPool.length === 0) {
+    if (pool.length === 0) {
       return;
     }
-    const randomIndex = Math.floor(Math.random() * questionPool.length);
-    const randomQuestion = questionPool[randomIndex];
 
-    // this.currentCategoryIndex = randomQuestion.category.index - 1;
+    // due to filtering, index != category.index
+    const randomCategoryIndex = Math.floor(Math.random() * pool.length);
+    const randomCategory = pool[randomCategoryIndex];
+
+    // due to filtering, index != question.index
+    const randomQuestionIndex = Math.floor(Math.random() * randomCategory.questions.length);
+    const randomQuestion = randomCategory.questions[randomQuestionIndex];
+
     this.stateSignal.update(cs => ({
       ...cs,
-      currentQuestionIndex: randomQuestion.index - 1,
-      currentCategoryIndex: randomQuestion.index - 1 //TODO
+      currentCategoryIndex: randomCategory.index,
+      currentQuestionIndex: randomQuestion.index,
     }));
   }
 }
