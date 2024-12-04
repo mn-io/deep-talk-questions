@@ -1,5 +1,5 @@
 import {Component, input, DoCheck, signal, computed, Output, EventEmitter} from '@angular/core';
-import {Category, Question} from '../../services/Questions.interface';
+import {Category, Question} from '../../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 

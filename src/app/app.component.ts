@@ -1,7 +1,7 @@
 import {Component, DoCheck, effect, inject, Signal, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
-import {HttpClientService} from '../services/http-client.service';
-import {Question, QuestionsCatalogue} from '../services/Questions.interface';
+import {CatalogueManager} from '../services/catalogue-manager.service';
+import {Question, Catalogue} from '../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CatalogueItemComponent, SelectQuestionEvent} from './catalogue-item/catalogue-item.component';
@@ -19,9 +19,9 @@ import {CatalogueItemComponent, SelectQuestionEvent} from './catalogue-item/cata
   standalone: true,
 })
 export class AppComponent implements DoCheck {
-  private httpClientService: HttpClientService = inject(HttpClientService);
+  private httpClientService: CatalogueManager = inject(CatalogueManager);
 
-  catalogueSignal: Signal<QuestionsCatalogue>;
+  catalogueSignal: Signal<Catalogue>;
   currentQuestionSignal = signal<Question | null>(null);
 
   private currentCategoryIndex = 0;

@@ -1,6 +1,6 @@
 import {HttpClient} from '@angular/common/http';
 import {effect, Injectable, Signal, signal} from '@angular/core';
-import {Category, QuestionsCatalogue} from './Questions.interface'
+import {Category, Catalogue} from './Catalogue.interface'
 import {sha256} from 'js-sha256';
 
 const LOCALSTORAGE_KEY_SHA = "sha.questions";
@@ -9,37 +9,40 @@ const LOCALSTORAGE_KEY_DATA = "data.questions";
 @Injectable({
   providedIn: 'root'
 })
-export class HttpClientService {
-  catalogueSignal = signal<QuestionsCatalogue>([]);
+export class CatalogueManager {
+
+  catalogueSignal = signal<Catalogue>([]);
+
+  private readonly _url = '/questions.md';
 
   constructor(private http: HttpClient) {
-    http.get('/questions.md', {responseType: 'text'}).subscribe(markdown => {
+    http.get(this._url, {responseType: 'text'}).subscribe(markdown => {
       const sha = sha256(markdown)
-      const existingSha = localStorage.getItem(LOCALSTORAGE_KEY_SHA);
-      const existingCatalogue = localStorage.getItem(LOCALSTORAGE_KEY_DATA);
+      // const existingSha = localStorage.getItem(LOCALSTORAGE_KEY_SHA);
+      // const existingCatalogue = localStorage.getItem(LOCALSTORAGE_KEY_DATA);
 
-      if(existingSha === sha && !!existingCatalogue) {
-        console.log("use existing data")
-        this.catalogueSignal.set(JSON.parse(existingCatalogue));
-        return;
-      }
+      // if(existingSha === sha && !!existingCatalogue) {
+      //   console.log("use existing data")
+      //   this.catalogueSignal.set(JSON.parse(existingCatalogue));
+      //   return;
+      // }
 
-      console.log("parse new data")
-      localStorage.setItem(LOCALSTORAGE_KEY_SHA, sha);
-      const catalogue = HttpClientService.parseMarkdown(markdown);
+      // console.log("parse new data")
+      // localStorage.setItem(LOCALSTORAGE_KEY_SHA, sha);
+      const catalogue = CatalogueManager.parseMarkdown(markdown);
       this.catalogueSignal.set(catalogue);
     });
 
-    effect(() => {
-      localStorage.setItem(LOCALSTORAGE_KEY_DATA, JSON.stringify(this.catalogueSignal()));
-    });
+    // effect(() => {
+    //   localStorage.setItem(LOCALSTORAGE_KEY_DATA, JSON.stringify(this.catalogueSignal()));
+    // });
   }
 
-  getCatalogue(): Signal<QuestionsCatalogue> {
+  getCatalogue(): Signal<Catalogue> {
     return this.catalogueSignal;
   }
 
-  static parseMarkdown(markdown: String): QuestionsCatalogue {
+  private static parseMarkdown(markdown: String): Catalogue {
     const lines = markdown.split('\n');
     const categories: Category[] = [];
     let currentCategory: Category | null = null;
