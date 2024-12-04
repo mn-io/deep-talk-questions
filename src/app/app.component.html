@@ -1,19 +1,18 @@
 <main class="main">
   <div class="content">
     <div class="left-side">
-      @if (currentQuestionSignal(); as question) {
+      @if (getCurrentQuestion(); as question) {
         <p>
           {{ question.value }}
-          ({{ question.count }}/{{ question.category.questions.length }})
+          ({{ question.index + 1 }}/{{ question.category.questions.length }})
         </p>
       }
-
       <button (click)="prevHandler()" accesskey="p" title="[ALT+Shift+p]">prev</button>
       <button (click)="randomHandler()" accesskey="r" title="[ALT+Shift+r]">rnd cat</button>
       <button (click)="randomAllHandler()" accesskey="a" title="[ALT+Shift+a]">rnd all</button>
       <button (click)="nextHandler()" accesskey="n" title="[ALT+Shift+n]">next</button>
-
     </div>
+
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
       <div class="nav-group">
@@ -21,8 +20,7 @@
         @for (item of catalogueSignal(); track item) {
             <app-catalogue-item
               [category]=item
-              [currentCategoryCount]="currentQuestionSignal()?.category?.count ?? 0"
-              (questionSelectEvent)="handleSelectQuestionEvent($event)"
+              [categoryState]="stateSignal().catalogue[item.index]"
             >
             </app-catalogue-item>
         }

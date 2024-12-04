@@ -1,7 +1,9 @@
-import {Component, input, DoCheck, signal, computed, Output, EventEmitter} from '@angular/core';
+import {Component, input, DoCheck, signal, computed, inject} from '@angular/core';
 import {Category, Question} from '../../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
+import {CategoryState} from '../../services/State.interface';
+import {StateManager} from '../../services/state-manager.service';
 
 @Component({
   selector: 'app-catalogue-item',
@@ -14,33 +16,30 @@ import {CommonModule} from '@angular/common';
   standalone: true,
 })
 export class CatalogueItemComponent implements DoCheck {
-  category = input.required<Category>();
-  currentCategoryCount = input.required<number>(); //TODO: rename
+  private readonly stateManager: StateManager = inject(StateManager);
 
-  @Output() questionSelectEvent = new EventEmitter<any>();
+  readonly category = input.required<Category>();
+  readonly categoryState = input.required<CategoryState>();
 
-  collapsed = signal(true);
+  readonly highlighted = computed(() =>
+    this.stateManager.getCurrentCategoryState().index === this.categoryState().index
+  );
+  readonly collapsed = signal(true);
 
   ngDoCheck(): void {
     //console.log(this.collapsed()); //TODO: remove impls of this one
+    // console.log(this.categoryState())
+  }
+
+  notAskedCount() {
+    return this.categoryState().questions.filter(question => !question.asked).length;
   }
 
   collapseHandler() {
     this.collapsed.set(!this.collapsed())
   }
 
-  notAskedCount() {
-    return this.category().questions.filter(question => !question.asked).length;
-  }
-
   selectQuestion(question: Question) {
-    this.questionSelectEvent.emit({
-      categoryCount: this.category().count,
-      questionCount: question.count,
-    });
+    this.stateManager.setCurrentQuestion(this.category().index, question.index)
   }
-}
-export interface SelectQuestionEvent {
-  categoryCount: number;
-  questionCount: number;
 }

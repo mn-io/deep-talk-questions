@@ -1,15 +1,13 @@
 export interface Question {
   value: string;
-  asked: boolean;
-  count: number;
+  index: number;
   category: Category;
 }
 
 export interface Category {
   name: string;
-  selected: boolean;
   questions: Question[];
-  count: number;
+  index: number;
 }
 
 export type Catalogue = Category[];
