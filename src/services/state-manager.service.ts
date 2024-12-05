@@ -1,4 +1,4 @@
-import {inject, Injectable, signal, Signal, WritableSignal} from '@angular/core';
+import {inject, Injectable, signal, WritableSignal} from '@angular/core';
 import {Catalogue, Category, Question} from './Catalogue.interface';
 import {CategoryState, QuestionState, State} from './State.interface';
 import {CatalogueLoader} from './catalogue-loader.service';
@@ -57,77 +57,73 @@ export class StateManager {
   }
 
   setCurrentQuestionAsked() {
-    const s = this.getCurrentQuestionState();
-    if (s) {
+    try {
+      this.getCurrentQuestionState();
       this.stateSignal.update(cs => {
         cs.catalogue[cs.currentCategoryIndex].questions[cs.currentQuestionIndex].asked = true;
         return cs
       })
+    } catch (e) {
+      return;
     }
   }
 
-  getCurrentQuestionFromCatalogue(): Question | null {
+  getCurrentQuestionFromCatalogue(): Question {
     const s = this.stateSignal();
 
     if (s.currentCategoryIndex >= this.catalogue.length) {
-      return null;
+      throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
     const category = this.catalogue[s.currentCategoryIndex];
     if (s.currentQuestionIndex >= category.questions.length) {
-      return null;
+      throw Error(`Cannot get current question from catalogue, question does not exist`);
     }
 
     return category.questions[s.currentQuestionIndex];
   }
 
-  getCurrentCategoryFromCatalogue(): Category | null {
+  getCurrentCategoryFromCatalogue(): Category {
     const s = this.stateSignal();
     if (s.currentCategoryIndex >= this.catalogue.length) {
-      return null;
+      throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
     return this.catalogue[s.currentCategoryIndex];
   }
 
-  getCurrentQuestionState(): QuestionState | null {
+  getCurrentQuestionState(): QuestionState {
     const s = this.stateSignal();
-    const categoryState = s.catalogue[s.currentCategoryIndex];
     if (s.currentCategoryIndex >= this.catalogue.length) {
-      return null;
+      throw Error(`Cannot get current question from catalogue, category does not exist`);
+    }
+    const categoryState = s.catalogue[s.currentCategoryIndex];
+    if (s.currentQuestionIndex >= categoryState.questions.length) {
+      throw Error(`Cannot get current question from catalogue, question does not exist`);
     }
     return categoryState.questions[s.currentQuestionIndex];
   }
 
   getCurrentCategoryState(): CategoryState {
     const s = this.stateSignal();
+    if (s.currentCategoryIndex >= this.catalogue.length) {
+      throw Error(`Cannot get current question from catalogue, category does not exist`);
+    }
     return s.catalogue[s.currentCategoryIndex];
   }
 
   setNext() {
     const s = this.stateSignal();
     const currentCategoryFromCatalogue = this.getCurrentCategoryFromCatalogue();
-    if (!currentCategoryFromCatalogue) {
-      return;
-    }
-    const currentCategoryQuestionsLength = currentCategoryFromCatalogue.questions.length || 0;
-
-    console.log("next", {
-      currentQuestion: s.currentQuestionIndex,
-      quesLen: currentCategoryQuestionsLength,
-      currentCategory: s.currentCategoryIndex,
-      catLen: this.catalogue.length
-    })
+    const currentCategoryQuestionsLength = currentCategoryFromCatalogue.questions.length;
 
     if (s.currentQuestionIndex < currentCategoryQuestionsLength - 1) {
       this.stateSignal.update(cs => ({
         ...cs,
         currentQuestionIndex: s.currentQuestionIndex + 1
       }));
-      console.log("next", "stop simply")
       return;
     }
 
     if (s.currentCategoryIndex >= this.catalogue.length) {
-      console.log("next", "stop limit")
       return;
     }
 
@@ -139,8 +135,6 @@ export class StateManager {
           currentQuestionIndex: 0,
           currentCategoryIndex
         }));
-
-        console.log("next", "stop loop")
         return;
       }
       currentCategoryIndex = currentCategoryIndex + 1;
@@ -165,7 +159,6 @@ export class StateManager {
     let currentCategoryIndex = s.currentCategoryIndex - 1;
     while (currentCategoryIndex >= 0) {
       if (s.catalogue[currentCategoryIndex].selected) {
-
         this.stateSignal.update(cs => ({
           ...cs,
           currentQuestionIndex: s.catalogue[currentCategoryIndex]?.questions.length - 1 || 0,

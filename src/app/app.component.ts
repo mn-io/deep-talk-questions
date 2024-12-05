@@ -1,12 +1,11 @@
-import {Component, DoCheck, effect, inject, Signal, signal} from '@angular/core';
+import {Component, effect, inject, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
-import {CatalogueLoader} from '../services/catalogue-loader.service';
 import {StateManager} from '../services/state-manager.service';
-import {Question, Catalogue} from '../services/Catalogue.interface';
+import {Catalogue} from '../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
-import {State} from '../services/State.interface';
+import {CategoryState} from '../services/State.interface';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +19,7 @@ import {State} from '../services/State.interface';
   styleUrl: './app.component.css',
   standalone: true,
 })
-export class AppComponent implements DoCheck {
+export class AppComponent {
   private readonly stateManager: StateManager = inject(StateManager);
 
   readonly stateSignal = StateManager.EMPTY_STATE;
@@ -35,7 +34,15 @@ export class AppComponent implements DoCheck {
   }
 
   getCurrentQuestion() {
-    return this.stateManager.getCurrentQuestionFromCatalogue();
+    try {
+      return this.stateManager.getCurrentQuestionFromCatalogue();
+    } catch (e) {
+      return {
+        value: "",
+        index: 0,
+        category: {questions: []}
+      }
+    }
   }
 
   nextHandler() {
@@ -52,9 +59,5 @@ export class AppComponent implements DoCheck {
 
   randomAllHandler() {
     this.stateManager.setNextRandomFromAll()
-  }
-
-  ngDoCheck(): void {
-    //  console.log(this.currentQuestionSignal()?.category?.index)
   }
 }

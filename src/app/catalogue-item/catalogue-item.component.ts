@@ -1,4 +1,4 @@
-import {Component, input, DoCheck, signal, computed, inject} from '@angular/core';
+import {Component, computed, inject, input, signal} from '@angular/core';
 import {Category, Question} from '../../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -15,7 +15,7 @@ import {StateManager} from '../../services/state-manager.service';
   styleUrl: './catalogue-item.component.css',
   standalone: true,
 })
-export class CatalogueItemComponent implements DoCheck {
+export class CatalogueItemComponent {
   private readonly stateManager: StateManager = inject(StateManager);
 
   readonly category = input.required<Category>();
@@ -25,11 +25,6 @@ export class CatalogueItemComponent implements DoCheck {
     this.stateManager.getCurrentCategoryState().index === this.categoryState().index
   );
   readonly collapsed = signal(true);
-
-  ngDoCheck(): void {
-    //console.log(this.collapsed()); //TODO: remove impls of this one
-    // console.log(this.categoryState())
-  }
 
   notAskedCount() {
     return this.categoryState().questions.filter(question => !question.asked).length;
