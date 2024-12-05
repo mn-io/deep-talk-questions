@@ -10,7 +10,6 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0.1rem;
   box-sizing: inherit;
   position: relative;
 }
@@ -40,4 +39,9 @@ input[type="checkbox"] {
 
 span.nowrap {
   white-space: nowrap;
+}
+
+label.labelSelect > span {
+  font-size: 1.5em;
+  vertical-align: middle;
 }

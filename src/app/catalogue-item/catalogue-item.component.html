@@ -13,7 +13,7 @@
              [(ngModel)]=categoryState().selected
              (change)=onCheckboxChange()
       >
-      <label for="question_no_{{ category.index }}" class="selector">Zufall alle <span>↬</span></label>
+      <label for="question_no_{{ category.index }}" class="selector labelSelect">Zufall alle <span>↬</span></label>
       <button (click)=collapseHandler()>Fragen anzeigen <span>⌄</span></button>
 
       @if (category.questions; as questions) {

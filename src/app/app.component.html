@@ -9,13 +9,12 @@
 
     <div class="question">
       @if (getCurrentQuestion(); as question) {
-        <p>
+        <p class="value">
           {{ question.value }}
-          <br>
-          <span class="questionData">
-            (Nr. {{ question.index + 1 }} von {{ question.category.questions.length }} in
-            »{{ question.category.name }}«)
-          </span>
+        </p>
+        <p class="data">
+          (Nr. {{ question.index + 1 }} von {{ question.category.questions.length }} in
+          »{{ question.category.name }}«)
         </p>
       }
     </div>
@@ -34,7 +33,7 @@
                value="question_all"
                [(ngModel)]=selectAll
                (change)=toggleSelectAll()
-        ><label for="question_all">"Zufall alle <span>↬</span>": Alle Kategorien auswählen</label>
+        ><label for="question_all" class="labelSelect">Zufall alle <span>↬</span>: Alle Kategorien auswählen</label>
 
         @for (item of catalogueSignal().categories; track item) {
           <app-catalogue-item
