@@ -1,7 +1,7 @@
 import {Component, effect, inject, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import {StateManager} from '../services/state-manager.service';
-import {Catalogue} from '../services/Catalogue.interface';
+import {Catalogue, Question} from '../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
@@ -21,6 +21,17 @@ import {CatalogueLoader} from '../services/catalogue-loader.service';
   standalone: true,
 })
 export class AppComponent {
+
+  private readonly EMPTY_QUESTION = {
+    value: "",
+    index: 0,
+    category: {
+      questions: [],
+      name: "",
+      index: 0,
+    }
+  };
+
   private readonly stateManager: StateManager = inject(StateManager);
 
   readonly stateSignal = StateManager.EMPTY_STATE;
@@ -40,15 +51,11 @@ export class AppComponent {
     });
   }
 
-  getCurrentQuestion() {
+  getCurrentQuestion(): Question {
     try {
       return this.stateManager.getCurrentQuestionFromCatalogue();
     } catch (e) {
-      return {
-        value: "",
-        index: 0,
-        category: {questions: []}
-      }
+      return this.EMPTY_QUESTION;
     }
   }
 

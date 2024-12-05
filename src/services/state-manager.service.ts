@@ -225,7 +225,6 @@ export class StateManager {
     if (catalogueHash === CatalogueLoader.EMPTY_CATALOGUE.hash) {
       return;
     }
-    console.log("save called with " + JSON.stringify(catalogueHash))
     localStorage.setItem("state", JSON.stringify(state));
   }
 

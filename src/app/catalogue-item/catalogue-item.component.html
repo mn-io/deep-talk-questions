@@ -1,30 +1,32 @@
 @if (category(); as category) {
-    <div class="category"
-         [ngClass]="{'current': highlighted()}">
-        <input type="checkbox"
-               name="question_no_{{ category.index }}"
-               id="question_no_{{ category.index }}"
-               value="question_no_{{ category.index }}"
-               [(ngModel)]=categoryState().selected
-               (change)=onCheckboxChange()
-        >
-        <label for="question_no_{{ category.index }}">
-            {{ category.index + 1 }}. - {{ category.name }}
-            ({{ notAskedCount() }}/{{ category.questions.length }})
-        </label>
-      <div (click)=collapseHandler()>collapse</div>
-
-        @if (category.questions; as questions) {
-            <!--  TODO: track with id only? -->
-            <ul [ngClass]="{'questions-collapsed': collapsed()}">
-                @for (question of questions; track question) {
-                    <li [ngClass]="{'question-asked': categoryState().questions[question.index].asked}"
-                        (click)=selectQuestion(question)>
-                        {{ question.value }}
-                        ({{ question.index + 1 }}/{{ question.category.questions.length }})
-                    </li>
-                }
-            </ul>
-        }
+  <div class="category">
+    <div class="category-description" [ngClass]="{'current': highlighted()}">
+      »{{ category.name }}«
+      <span class="nowrap">({{ notAskedCount() }} noch offen von {{ category.questions.length }})</span>
     </div>
+
+    <div class="category-content">
+      <input type="checkbox"
+             name="question_no_{{ category.index }}"
+             id="question_no_{{ category.index }}"
+             value="question_no_{{ category.index }}"
+             [(ngModel)]=categoryState().selected
+             (change)=onCheckboxChange()
+      >
+      <label for="question_no_{{ category.index }}" class="selector">Zufall alle <span>↬</span></label>
+      <button (click)=collapseHandler()>Fragen anzeigen <span>⌄</span></button>
+
+      @if (category.questions; as questions) {
+        <!--  TODO: track with id only? -->
+        <ul [ngClass]="{'questions-collapsed': collapsed()}">
+          @for (question of questions; track question) {
+            <li [ngClass]="{'question-asked': categoryState().questions[question.index].asked}"
+                (click)=selectQuestion(question)>
+              {{ question.value }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
 }

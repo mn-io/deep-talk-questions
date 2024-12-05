@@ -1,9 +1,6 @@
 .category {
-  display: flex;
-  align-items: left;
-  font-style: normal;
-  text-decoration: none;
-  cursor: pointer;
+  margin-bottom: 1rem;
+  vertical-align: middle;
 }
 
 .current {
@@ -15,5 +12,44 @@
 }
 
 .question-asked {
-  font-style: italic;
+  color: gray;
 }
+
+button {
+  color: black;
+  height: 2em;
+}
+
+button span {
+  font-size: 1.5em;
+  vertical-align: middle;
+  position: relative;
+  top: -0.2em;
+}
+
+.category-description {
+  margin-top: 1rem;
+}
+
+.category-content {
+  margin-top: 0.5rem;
+}
+
+.selector {
+  margin-right: 1em;
+}
+
+ul {
+  margin: 1em;
+  list-style-type: decimal;
+}
+
+ul li {
+  cursor: pointer;
+}
+
+ul li:hover {
+  text-decoration: underline;
+}
+
+

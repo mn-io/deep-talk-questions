@@ -1,45 +1,53 @@
 <main class="main">
   <div class="content">
-    <div class="left-side">
+    <div class="nav">
+      <button (click)=prevHandler() accesskey="p" title="[ALT+Shift+p]"><span>↩</span> zurück</button>
+      <button (click)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall <span>↝</span></button>
+      <button (click)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall alle <span>↬</span></button>
+      <button (click)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter <span>↪</span></button>
+    </div>
+
+    <div class="question">
       @if (getCurrentQuestion(); as question) {
         <p>
           {{ question.value }}
-          ({{ question.index + 1 }}/{{ question.category.questions.length }})
+          <br>
+          <span class="questionData">
+            (Nr. {{ question.index + 1 }} von {{ question.category.questions.length }} in »{{ question.category.name }}
+            «)
+          </span>
         </p>
       }
-      <button (click)=prevHandler() accesskey="p" title="[ALT+Shift+p]">prev</button>
-      <button (click)=randomHandler() accesskey="r" title="[ALT+Shift+r]">rnd cat</button>
-      <button (click)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">rnd all</button>
-      <button (click)=nextHandler() accesskey="n" title="[ALT+Shift+n]">next</button>
     </div>
 
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <div class="nav-group">
-        Kategorien:
+    <div class="divider"></div>
+
+    <div class="system">
+      <div class="categories">
+
+        <p>Kategorien</p>
 
         <input type="checkbox"
                name="question_all"
                id="question_all"
+               class="padded-list"
                value="question_all"
                [(ngModel)]=selectAll
                (change)=toggleSelectAll()
-        >
-        <label for="question_all">
-          Select all
-        </label>
-
-        <button (click)=clearState()>clear / reset</button>
+        ><label for="question_all">"Zufall alle <span>↬</span>": Alle Kategorien auswählen</label>
 
         @for (item of catalogueSignal().categories; track item) {
-            <app-catalogue-item
-              [category]=item
-              [categoryState]=stateSignal().categories[item.index]
-              (checkboxChange)=onCheckboxChange()
-            >
-            </app-catalogue-item>
+          <app-catalogue-item
+            [category]=item
+            [categoryState]=stateSignal().categories[item.index]
+            (checkboxChange)=onCheckboxChange()
+          >
+          </app-catalogue-item>
         }
       </div>
+
+      <button (click)=clearState() class="clearButton">zurücksetzen <span>⟳</span></button>
+
     </div>
   </div>
 </main>
