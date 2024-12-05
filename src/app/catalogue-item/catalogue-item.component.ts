@@ -1,4 +1,4 @@
-import {Component, computed, inject, input, signal} from '@angular/core';
+import {Component, computed, EventEmitter, inject, input, Output, signal} from '@angular/core';
 import {Category, Question} from '../../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -25,6 +25,12 @@ export class CatalogueItemComponent {
     this.stateManager.getCurrentCategoryState().index === this.categoryState().index
   );
   readonly collapsed = signal(true);
+
+  @Output() checkboxChange = new EventEmitter<any[]>();
+
+  onCheckboxChange() {
+    this.checkboxChange.emit();
+  }
 
   notAskedCount() {
     return this.categoryState().questions.filter(question => !question.asked).length;

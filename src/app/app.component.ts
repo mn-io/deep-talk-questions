@@ -24,6 +24,7 @@ export class AppComponent {
 
   readonly stateSignal = StateManager.EMPTY_STATE;
   readonly catalogueSignal = signal<Catalogue>([]);
+  selectAll = true;
 
   constructor() {
     this.stateManager.initNew(this.stateSignal, this.catalogueSignal);
@@ -59,5 +60,13 @@ export class AppComponent {
 
   randomAllHandler() {
     this.stateManager.setNextRandomFromAll()
+  }
+
+  toggleSelectAll() {
+    this.stateSignal().catalogue.forEach((category: CategoryState) => category.selected = this.selectAll);
+  }
+
+  onCheckboxChange() {
+    this.selectAll = this.stateSignal().catalogue.map((category: CategoryState) => category.selected).every(Boolean);
   }
 }
