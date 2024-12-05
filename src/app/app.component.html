@@ -29,10 +29,10 @@
           Select all
         </label>
 
-        @for (item of catalogueSignal(); track item) {
+        @for (item of catalogueSignal().categories; track item) {
             <app-catalogue-item
               [category]=item
-              [categoryState]=stateSignal().catalogue[item.index]
+              [categoryState]=stateSignal().categories[item.index]
               (checkboxChange)=onCheckboxChange()
             >
             </app-catalogue-item>

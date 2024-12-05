@@ -11,21 +11,19 @@ export class StateManager {
   public static readonly EMPTY_STATE = signal({
     currentQuestionIndex: 0,
     currentCategoryIndex: 0,
-    catalogue: []
+    categories: [],
+    catalogueHash: CatalogueLoader.EMPTY_CATALOGUE.hash,
   });
 
   private catalogueLoader: CatalogueLoader = inject(CatalogueLoader);
 
   private stateSignal: WritableSignal<State> = StateManager.EMPTY_STATE;
-  private catalogue: Catalogue = [];
-
-  constructor() {
-  }
+  private catalogue: Catalogue;
 
   async initNew(stateSignal: WritableSignal<State>, catalogueSignal: WritableSignal<Catalogue>) {
     const catalogue = await this.catalogueLoader.load();
     const newState: State = {
-      catalogue: catalogue.map(category => (
+      categories: catalogue.categories.map(category => (
         {
           index: category.index,
           selected: true,
@@ -39,6 +37,7 @@ export class StateManager {
       )),
       currentCategoryIndex: 0,
       currentQuestionIndex: 0,
+      catalogueHash: catalogue.hash
     };
 
     catalogueSignal.set(catalogue);
@@ -60,7 +59,7 @@ export class StateManager {
     try {
       this.getCurrentQuestionState();
       this.stateSignal.update(cs => {
-        cs.catalogue[cs.currentCategoryIndex].questions[cs.currentQuestionIndex].asked = true;
+        cs.categories[cs.currentCategoryIndex].questions[cs.currentQuestionIndex].asked = true;
         return cs
       })
     } catch (e) {
@@ -71,7 +70,7 @@ export class StateManager {
   getCurrentQuestionFromCatalogue(): Question {
     const s = this.stateSignal();
 
-    if (s.currentCategoryIndex >= this.catalogue.length) {
+    if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
     const category = this.catalogue[s.currentCategoryIndex];
@@ -84,7 +83,7 @@ export class StateManager {
 
   getCurrentCategoryFromCatalogue(): Category {
     const s = this.stateSignal();
-    if (s.currentCategoryIndex >= this.catalogue.length) {
+    if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
     return this.catalogue[s.currentCategoryIndex];
@@ -92,10 +91,10 @@ export class StateManager {
 
   getCurrentQuestionState(): QuestionState {
     const s = this.stateSignal();
-    if (s.currentCategoryIndex >= this.catalogue.length) {
+    if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
-    const categoryState = s.catalogue[s.currentCategoryIndex];
+    const categoryState = s.categories[s.currentCategoryIndex];
     if (s.currentQuestionIndex >= categoryState.questions.length) {
       throw Error(`Cannot get current question from catalogue, question does not exist`);
     }
@@ -107,7 +106,7 @@ export class StateManager {
     if (s.currentCategoryIndex >= this.catalogue.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
-    return s.catalogue[s.currentCategoryIndex];
+    return s.categories[s.currentCategoryIndex];
   }
 
   setNext() {
@@ -128,8 +127,8 @@ export class StateManager {
     }
 
     let currentCategoryIndex = s.currentCategoryIndex + 1;
-    while (currentCategoryIndex < this.catalogue.length) {
-      if (s.catalogue[currentCategoryIndex].selected) {
+    while (currentCategoryIndex < this.catalogue.categories.length) {
+      if (s.categories[currentCategoryIndex].selected) {
         this.stateSignal.update(cs => ({
           ...cs,
           currentQuestionIndex: 0,
@@ -158,10 +157,10 @@ export class StateManager {
 
     let currentCategoryIndex = s.currentCategoryIndex - 1;
     while (currentCategoryIndex >= 0) {
-      if (s.catalogue[currentCategoryIndex].selected) {
+      if (s.categories[currentCategoryIndex].selected) {
         this.stateSignal.update(cs => ({
           ...cs,
-          currentQuestionIndex: s.catalogue[currentCategoryIndex]?.questions.length - 1 || 0,
+          currentQuestionIndex: s.categories[currentCategoryIndex]?.questions.length - 1 || 0,
           currentCategoryIndex,
         }));
 
@@ -189,7 +188,7 @@ export class StateManager {
   }
 
   setNextRandomFromAll() {
-    const pool = this.stateSignal().catalogue
+    const pool = this.stateSignal().categories
       .filter(categoryState => categoryState.selected)
       .map(categoryState => ({
         index: categoryState.index,

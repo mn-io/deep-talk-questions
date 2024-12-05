@@ -10,4 +10,8 @@ export interface Category {
   index: number;
 }
 
-export type Catalogue = Category[];
+export interface Catalogue {
+  name: string;
+  categories: Category[],
+  hash: string
+}

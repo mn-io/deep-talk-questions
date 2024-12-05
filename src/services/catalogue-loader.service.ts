@@ -1,21 +1,26 @@
 import {HttpClient} from '@angular/common/http';
 import {inject, Injectable} from '@angular/core';
-import {Category, Catalogue} from './Catalogue.interface'
+import {Catalogue, Category} from './Catalogue.interface'
 import {lastValueFrom, map, Observable, take} from 'rxjs';
-
+import {sha224} from 'js-sha256';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CatalogueLoader {
 
-  private httpClient: HttpClient = inject(HttpClient);
+  public static readonly EMPTY_CATALOGUE: Catalogue = {
+    categories: [],
+    hash: '000',
+    name: ''
+  }
+  readonly static URL = '/questions.md';
 
-  private readonly _url = '/questions.md';
+  private httpClient: HttpClient = inject(HttpClient);
 
   async load(): Promise<Catalogue> {
     const request$: Observable<Catalogue> = this.httpClient
-      .get(this._url, {responseType: 'text'})
+      .get(CatalogueLoader.URL, {responseType: 'text'})
       .pipe(map(CatalogueLoader.parseMarkdown))
       .pipe(take(1));
 
@@ -61,6 +66,12 @@ export class CatalogueLoader {
       categories.push(currentCategory);
     }
 
-    return categories;
+    const cataloque = {
+      categories,
+      hash: sha224(markdown),
+      name: CatalogueLoader.URL
+
+    }
+    return cataloque;
   }
 }

@@ -10,7 +10,8 @@ export interface CategoryState {
 }
 
 export interface State {
-  catalogue: CategoryState[],
+  categories: CategoryState[],
   currentCategoryIndex: number,
   currentQuestionIndex: number,
+  catalogueHash: string
 }

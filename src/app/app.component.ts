@@ -6,6 +6,7 @@ import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
 import {CategoryState} from '../services/State.interface';
+import {CatalogueLoader} from '../services/catalogue-loader.service';
 
 @Component({
   selector: 'app-root',
@@ -23,7 +24,7 @@ export class AppComponent {
   private readonly stateManager: StateManager = inject(StateManager);
 
   readonly stateSignal = StateManager.EMPTY_STATE;
-  readonly catalogueSignal = signal<Catalogue>([]);
+  readonly catalogueSignal = signal<Catalogue>(CatalogueLoader.EMPTY_CATALOGUE);
   selectAll = true;
 
   constructor() {
@@ -63,10 +64,10 @@ export class AppComponent {
   }
 
   toggleSelectAll() {
-    this.stateSignal().catalogue.forEach((category: CategoryState) => category.selected = this.selectAll);
+    this.stateSignal().categories.forEach((category: CategoryState) => category.selected = this.selectAll);
   }
 
   onCheckboxChange() {
-    this.selectAll = this.stateSignal().catalogue.map((category: CategoryState) => category.selected).every(Boolean);
+    this.selectAll = this.stateSignal().categories.map((category: CategoryState) => category.selected).every(Boolean);
   }
 }
