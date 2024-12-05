@@ -29,6 +29,8 @@
           Select all
         </label>
 
+        <button (click)=clearState()>clear / reset</button>
+
         @for (item of catalogueSignal().categories; track item) {
             <app-catalogue-item
               [category]=item

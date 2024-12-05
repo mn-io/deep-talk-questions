@@ -1,4 +1,4 @@
-import {inject, Injectable, signal, WritableSignal} from '@angular/core';
+import {effect, inject, Injectable, signal, WritableSignal} from '@angular/core';
 import {Catalogue, Category, Question} from './Catalogue.interface';
 import {CategoryState, QuestionState, State} from './State.interface';
 import {CatalogueLoader} from './catalogue-loader.service';
@@ -18,33 +18,37 @@ export class StateManager {
   private catalogueLoader: CatalogueLoader = inject(CatalogueLoader);
 
   private stateSignal: WritableSignal<State> = StateManager.EMPTY_STATE;
-  private catalogue: Catalogue;
+  private catalogue: Catalogue = CatalogueLoader.EMPTY_CATALOGUE;
 
   async initNew(stateSignal: WritableSignal<State>, catalogueSignal: WritableSignal<Catalogue>) {
     const catalogue = await this.catalogueLoader.load();
-    const newState: State = {
-      categories: catalogue.categories.map(category => (
-        {
-          index: category.index,
-          selected: true,
-          questions: category.questions.map(question => (
-            {
-              index: question.index,
-              asked: false
-            }
-          ))
-        }
-      )),
-      currentCategoryIndex: 0,
-      currentQuestionIndex: 0,
-      catalogueHash: catalogue.hash
-    };
+
+    let state = this.getStateFromLocalStorage();
+    if (!state || state.catalogueHash !== catalogue.hash) {
+      state = {
+        categories: catalogue.categories.map(category => (
+          {
+            index: category.index,
+            selected: true,
+            questions: category.questions.map(question => (
+              {
+                index: question.index,
+                asked: false
+              }
+            ))
+          }
+        )),
+        currentCategoryIndex: 0,
+        currentQuestionIndex: 0,
+        catalogueHash: catalogue.hash
+      };
+    }
 
     catalogueSignal.set(catalogue);
     this.catalogue = catalogue;
 
     this.stateSignal = stateSignal;
-    this.stateSignal.set(newState);
+    this.stateSignal.set(state);
   }
 
   setCurrentQuestion(categoryIndex: number, questionIndex: number) {
@@ -61,7 +65,7 @@ export class StateManager {
       this.stateSignal.update(cs => {
         cs.categories[cs.currentCategoryIndex].questions[cs.currentQuestionIndex].asked = true;
         return cs
-      })
+      });
     } catch (e) {
       return;
     }
@@ -73,7 +77,7 @@ export class StateManager {
     if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
-    const category = this.catalogue[s.currentCategoryIndex];
+    const category = this.catalogue.categories[s.currentCategoryIndex];
     if (s.currentQuestionIndex >= category.questions.length) {
       throw Error(`Cannot get current question from catalogue, question does not exist`);
     }
@@ -86,7 +90,7 @@ export class StateManager {
     if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
-    return this.catalogue[s.currentCategoryIndex];
+    return this.catalogue.categories[s.currentCategoryIndex];
   }
 
   getCurrentQuestionState(): QuestionState {
@@ -103,7 +107,7 @@ export class StateManager {
 
   getCurrentCategoryState(): CategoryState {
     const s = this.stateSignal();
-    if (s.currentCategoryIndex >= this.catalogue.length) {
+    if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       throw Error(`Cannot get current question from catalogue, category does not exist`);
     }
     return s.categories[s.currentCategoryIndex];
@@ -122,7 +126,7 @@ export class StateManager {
       return;
     }
 
-    if (s.currentCategoryIndex >= this.catalogue.length) {
+    if (s.currentCategoryIndex >= this.catalogue.categories.length) {
       return;
     }
 
@@ -213,5 +217,31 @@ export class StateManager {
       currentCategoryIndex: randomCategory.index,
       currentQuestionIndex: randomQuestion.index,
     }));
+  }
+
+  saveStateToLocalStorage() {
+    const state = this.stateSignal();
+    const catalogueHash = state.catalogueHash;
+    if (catalogueHash === CatalogueLoader.EMPTY_CATALOGUE.hash) {
+      return;
+    }
+    console.log("save called with " + JSON.stringify(catalogueHash))
+    localStorage.setItem("state", JSON.stringify(state));
+  }
+
+  saveStateToLocalStorageEffect = effect(() => this.saveStateToLocalStorage())
+
+  getStateFromLocalStorage(): State | null {
+    const item = localStorage.getItem("state");
+    if (!item) {
+      return null;
+    }
+    const state: State = JSON.parse(item);
+    return state;
+  }
+
+  reset() {
+    localStorage.clear();
+    window.location.reload();
   }
 }

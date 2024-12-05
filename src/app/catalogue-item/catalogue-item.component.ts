@@ -16,7 +16,7 @@ import {StateManager} from '../../services/state-manager.service';
   standalone: true,
 })
 export class CatalogueItemComponent {
-  private readonly stateManager: StateManager = inject(StateManager);
+  private stateManager: StateManager = inject(StateManager);
 
   readonly category = input.required<Category>();
   readonly categoryState = input.required<CategoryState>();
@@ -26,7 +26,7 @@ export class CatalogueItemComponent {
   );
   readonly collapsed = signal(true);
 
-  @Output() checkboxChange = new EventEmitter<any[]>();
+  @Output() checkboxChange = new EventEmitter<any>();
 
   onCheckboxChange() {
     this.checkboxChange.emit();

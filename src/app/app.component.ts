@@ -33,6 +33,11 @@ export class AppComponent {
     effect(() => {
       this.stateManager.setCurrentQuestionAsked();
     });
+
+    effect(() => {
+      this.catalogueSignal();
+      this.selectAllSetter();
+    });
   }
 
   getCurrentQuestion() {
@@ -65,9 +70,22 @@ export class AppComponent {
 
   toggleSelectAll() {
     this.stateSignal().categories.forEach((category: CategoryState) => category.selected = this.selectAll);
+    this.stateManager.saveStateToLocalStorage();
   }
 
   onCheckboxChange() {
-    this.selectAll = this.stateSignal().categories.map((category: CategoryState) => category.selected).every(Boolean);
+    this.selectAllSetter();
+    this.stateManager.saveStateToLocalStorage();
+  }
+
+  private selectAllSetter() {
+    this.selectAll = this.stateSignal().categories.map((category: CategoryState) => category.selected).every(Boolean)
+  }
+
+  clearState() {
+    const confirm = window.confirm("Die Anwendung wird zurückgesetzt, sicher?");
+    if (confirm) {
+      this.stateManager.reset();
+    }
   }
 }

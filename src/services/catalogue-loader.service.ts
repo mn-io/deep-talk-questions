@@ -12,9 +12,10 @@ export class CatalogueLoader {
   public static readonly EMPTY_CATALOGUE: Catalogue = {
     categories: [],
     hash: '000',
-    name: ''
+    name: '',
   }
-  readonly static URL = '/questions.md';
+
+  static readonly URL = '/questions.md';
 
   private httpClient: HttpClient = inject(HttpClient);
 
@@ -27,7 +28,7 @@ export class CatalogueLoader {
     return lastValueFrom<Catalogue>(request$);
   }
 
-  private static parseMarkdown(markdown: String): Catalogue {
+  private static parseMarkdown(markdown: string): Catalogue {
     const lines = markdown.split('\n');
     const categories: Category[] = [];
 
@@ -66,12 +67,12 @@ export class CatalogueLoader {
       categories.push(currentCategory);
     }
 
-    const cataloque = {
+    const catalogue = {
       categories,
-      hash: sha224(markdown),
+      hash: sha224.hex(markdown),
       name: CatalogueLoader.URL
 
     }
-    return cataloque;
+    return catalogue;
   }
 }
