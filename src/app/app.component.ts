@@ -7,7 +7,7 @@ import {CommonModule} from '@angular/common';
 import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
 import {CategoryState} from '../services/State.interface';
 import {CatalogueLoader} from '../services/catalogue-loader.service';
-import {faArrowLeft, faArrowRight, faArrowRotateBack, faRandom} from '@fortawesome/free-solid-svg-icons';
+import {faArrowLeft, faArrowRight, faArrowRotateBack, faHeart, faRandom} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
 
 @Component({
@@ -45,6 +45,7 @@ export class AppComponent {
   protected readonly faArrowLeft = faArrowLeft;
   protected readonly faRandom = faRandom;
   protected readonly faArrowRotateBack = faArrowRotateBack;
+  protected readonly faHeart = faHeart;
 
   constructor() {
     this.stateManager.initNew(this.stateSignal, this.catalogueSignal);

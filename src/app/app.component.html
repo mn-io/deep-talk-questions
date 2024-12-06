@@ -23,7 +23,7 @@
         </p>
         <p class="data">
           (Nr. {{ question.index + 1 }} von {{ question.category.questions.length }} in
-          »{{ question.category.name }}«)
+          »{{ question.category.index + 1 }}. - {{ question.category.name }}«)
         </p>
       }
     </div>
@@ -46,10 +46,10 @@
         <fa-icon [icon]="faRandom"></fa-icon>
         : Alle Kategorien auswählen</label>
 
-        @for (item of catalogueSignal().categories; track item) {
+        @for (category of catalogueSignal().categories; track category.index) {
           <app-catalogue-item
-            [category]=item
-            [categoryState]=stateSignal().categories[item.index]
+            [category]=category
+            [categoryState]=stateSignal().categories[category.index]
             (checkboxChange)=onCheckboxChange()
           >
           </app-catalogue-item>
@@ -60,6 +60,12 @@
         <fa-icon [icon]="faArrowRotateBack"></fa-icon>
       </button>
 
+    </div>
+
+    <div class="disclaimer">
+      Made with
+      <fa-icon [icon]="faHeart"></fa-icon>
+      by Mario Neises.
     </div>
   </div>
 </main>
