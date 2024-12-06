@@ -1,10 +1,19 @@
 <main class="main">
   <div class="content">
     <div class="nav">
-      <button (click)=prevHandler() accesskey="p" title="[ALT+Shift+p]"><span>↩</span> zurück</button>
-      <button (click)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall <span>↝</span></button>
-      <button (click)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall alle <span>↬</span></button>
-      <button (click)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter <span>↪</span></button>
+      <button (click)=prevHandler() accesskey="p" title="[ALT+Shift+p]">
+        <fa-icon [icon]="faArrowLeft"></fa-icon>
+        zurück
+      </button>
+      <button (click)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter
+        <fa-icon [icon]="faArrowRight"></fa-icon>
+      </button>
+      <button (click)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall Kat.
+        <fa-icon [icon]="faRandom"></fa-icon>
+      </button>
+      <button (click)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall Alle
+        <fa-icon [icon]="faRandom"></fa-icon>
+      </button>
     </div>
 
     <div class="question">
@@ -33,7 +42,9 @@
                value="question_all"
                [(ngModel)]=selectAll
                (change)=toggleSelectAll()
-        ><label for="question_all" class="labelSelect">Zufall alle <span>↬</span>: Alle Kategorien auswählen</label>
+        ><label for="question_all" class="labelSelect">Zufall Alle
+        <fa-icon [icon]="faRandom"></fa-icon>
+        : Alle Kategorien auswählen</label>
 
         @for (item of catalogueSignal().categories; track item) {
           <app-catalogue-item
@@ -45,7 +56,9 @@
         }
       </div>
 
-      <button (click)=clearState() class="clearButton">zurücksetzen <span>⟳</span></button>
+      <button (click)=clearState() class="clearButton">zurücksetzen
+        <fa-icon [icon]="faArrowRotateBack"></fa-icon>
+      </button>
 
     </div>
   </div>

@@ -1,5 +1,5 @@
 .category {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   vertical-align: middle;
 }
 
@@ -20,13 +20,6 @@ button {
   height: 2em;
 }
 
-button span {
-  font-size: 1.5em;
-  vertical-align: middle;
-  position: relative;
-  top: -0.5em;
-}
-
 .category-description {
   margin-top: 1rem;
 }
@@ -37,6 +30,10 @@ button span {
 
 .selector {
   margin-right: 1em;
+}
+
+.collapsor {
+  min-width: 150px;
 }
 
 ul {

@@ -4,12 +4,15 @@ import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {CategoryState} from '../../services/State.interface';
 import {StateManager} from '../../services/state-manager.service';
+import {faChevronDown, faChevronUp, faRandom} from "@fortawesome/free-solid-svg-icons";
+import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'app-catalogue-item',
   imports: [
     FormsModule,
     CommonModule,
+    FaIconComponent,
   ],
   templateUrl: './catalogue-item.component.html',
   styleUrl: './catalogue-item.component.css',
@@ -27,6 +30,10 @@ export class CatalogueItemComponent {
   readonly collapsed = signal(true);
 
   @Output() checkboxChange = new EventEmitter<any>();
+
+  protected readonly faRandom = faRandom;
+  protected readonly faChevronDown = faChevronDown;
+  protected readonly faChevronUp = faChevronUp;
 
   onCheckboxChange() {
     this.checkboxChange.emit();

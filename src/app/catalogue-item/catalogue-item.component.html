@@ -13,8 +13,18 @@
              [(ngModel)]=categoryState().selected
              (change)=onCheckboxChange()
       >
-      <label for="question_no_{{ category.index }}" class="selector labelSelect">Zufall alle <span>↬</span></label>
-      <button (click)=collapseHandler()>Fragen anzeigen <span>⌄</span></button>
+      <label for="question_no_{{ category.index }}" class="selector">Zufall Alle
+        <fa-icon [icon]="faRandom"></fa-icon>
+      </label>
+      <button (click)=collapseHandler() class="collapsor">
+        @if (collapsed()) {
+          Fragen anzeigen
+          <fa-icon [icon]="faChevronDown"></fa-icon>
+        } @else {
+          Fragen verbergen
+          <fa-icon [icon]="faChevronUp"></fa-icon>
+        }
+      </button>
 
       @if (category.questions; as questions) {
         <!--  TODO: track with id only? -->
