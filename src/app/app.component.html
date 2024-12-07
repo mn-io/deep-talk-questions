@@ -1,17 +1,17 @@
 <main class="main">
   <div class="content">
     <div class="nav">
-      <button (click)=prevHandler() accesskey="p" title="[ALT+Shift+p]">
+      <button (click.throttle)=prevHandler() accesskey="p" title="[ALT+Shift+p]">
         <fa-icon [icon]="faArrowLeft"></fa-icon>
         zurück
       </button>
-      <button (click)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter
+      <button (click.throttle)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter
         <fa-icon [icon]="faArrowRight"></fa-icon>
       </button>
-      <button (click)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall Kat.
+      <button (click.throttle)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall Kat.
         <fa-icon [icon]="faRandom"></fa-icon>
       </button>
-      <button (click)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall Alle
+      <button (click.throttle)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall Alle
         <fa-icon [icon]="faRandom"></fa-icon>
       </button>
     </div>

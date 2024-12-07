@@ -14,4 +14,4 @@ cd dist/deep-talk-questions-app/browser
 # Default region name [None]: eu-central-1
 # Default output format [None]: 
 
-aws s3 sync . s3://deep-talk-app-32834324098/
+aws s3 sync . s3://deep-talk-app.mnio.net/

@@ -9,6 +9,7 @@
 }
 
 .content {
+  padding: 5px;
   flex-direction: column;
   width: 600px;
   display: flex;
@@ -44,6 +45,7 @@
   text-wrap: balance;
   min-height: 200px;
   margin-top: 3rem;
+  padding: 5px;
   margin-bottom: 3rem;
 }
 

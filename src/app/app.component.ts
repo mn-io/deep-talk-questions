@@ -9,6 +9,7 @@ import {CategoryState} from '../services/State.interface';
 import {CatalogueLoader} from '../services/catalogue-loader.service';
 import {faArrowLeft, faArrowRight, faArrowRotateBack, faHeart, faRandom} from '@fortawesome/free-solid-svg-icons';
 import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
+import {ClickThrottleDirective} from './click-throttle.directive';
 
 @Component({
   selector: 'app-root',
@@ -18,6 +19,7 @@ import {FontAwesomeModule} from '@fortawesome/angular-fontawesome';
     CommonModule,
     CatalogueItemComponent,
     FontAwesomeModule,
+    ClickThrottleDirective,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
