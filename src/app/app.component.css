@@ -41,6 +41,10 @@
   margin-right: 0;
 }
 
+.selector {
+  margin-right: 1em;
+}
+
 .question {
   text-wrap: balance;
   min-height: 200px;
@@ -51,6 +55,7 @@
 
 .question > p {
   text-align: center;
+  hyphens: auto;
 }
 
 .question > p.value {

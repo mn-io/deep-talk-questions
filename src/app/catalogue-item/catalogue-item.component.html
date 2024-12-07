@@ -12,10 +12,8 @@
              value="question_no_{{ category.index }}"
              [(ngModel)]=categoryState().selected
              (change)=onCheckboxChange()
+             class="selector"
       >
-      <label for="question_no_{{ category.index }}" class="selector">Zufall Alle
-        <fa-icon [icon]="faRandom"></fa-icon>
-      </label>
       <button (click)=collapseHandler() class="collapsor">
         @if (collapsed()) {
           Fragen auswählen

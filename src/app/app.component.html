@@ -42,12 +42,20 @@
         <input type="checkbox"
                name="question_all"
                id="question_all"
-               class="padded-list"
+               class="padded-list selector"
                value="question_all"
                [(ngModel)]=selectAll
                (change)=toggleSelectAll()
-        ><label for="question_all" class="labelSelect">Zufall Alle
+        ><label for="question_all" class="labelSelect">
+        [
+        <fa-icon [icon]="faArrowLeft"></fa-icon>
+        zurück] /
+        [weiter
+        <fa-icon [icon]="faArrowRight"></fa-icon>
+        ] /
+        [Zufall Alle
         <fa-icon [icon]="faRandom"></fa-icon>
+        ]
         : Alle Kategorien auswählen</label>
 
         @for (category of catalogueSignal().categories; track category.index) {
