@@ -25,6 +25,9 @@ export class StateManager {
 
     let state = this.getStateFromLocalStorage();
     if (!state || state.catalogueHash !== catalogue.hash) {
+      const randomQuestionIndex = catalogue.categories.length > 0 ?
+        Math.floor(catalogue.categories[0].questions.length) : 0;
+
       state = {
         categories: catalogue.categories.map(category => (
           {
@@ -39,7 +42,7 @@ export class StateManager {
           }
         )),
         currentCategoryIndex: 0,
-        currentQuestionIndex: 0,
+        currentQuestionIndex: randomQuestionIndex,
         catalogueHash: catalogue.hash
       };
     }
