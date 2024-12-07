@@ -76,6 +76,10 @@
   margin-bottom: 1rem;
 }
 
+.last_row {
+  line-height: 2em;
+}
+
 button.clearButton {
   float: right;
   min-width: 150px;

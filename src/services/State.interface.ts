@@ -13,5 +13,6 @@ export interface State {
   categories: CategoryState[],
   currentCategoryIndex: number,
   currentQuestionIndex: number,
-  catalogueHash: string
+  catalogueHash: string,
+  total: number,
 }

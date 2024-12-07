@@ -18,7 +18,7 @@
       </label>
       <button (click)=collapseHandler() class="collapsor">
         @if (collapsed()) {
-          Fragen anzeigen
+          Fragen auswählen
           <fa-icon [icon]="faChevronDown"></fa-icon>
         } @else {
           Fragen verbergen
@@ -27,6 +27,11 @@
       </button>
 
       @if (category.questions; as questions) {
+        @if (!collapsed()) {
+          <div class="hint">
+            (Fragen sind anklickbar)
+          </div>
+        }
         <ul [ngClass]="{'questions-collapsed': collapsed()}">
           @for (question of questions; track question.index) {
             <li [ngClass]="{'question-asked': categoryState().questions[question.index].asked}"

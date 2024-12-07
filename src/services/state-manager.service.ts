@@ -13,6 +13,7 @@ export class StateManager {
     currentCategoryIndex: 0,
     categories: [],
     catalogueHash: CatalogueLoader.EMPTY_CATALOGUE.hash,
+    total: 0,
   });
 
   private catalogueLoader: CatalogueLoader = inject(CatalogueLoader);
@@ -26,7 +27,11 @@ export class StateManager {
     let state = this.getStateFromLocalStorage();
     if (!state || state.catalogueHash !== catalogue.hash) {
       const randomQuestionIndex = catalogue.categories.length > 0 ?
-        Math.floor(catalogue.categories[0].questions.length) : 0;
+        Math.floor(Math.random() * catalogue.categories[0].questions.length) : 0;
+
+      const total = catalogue.categories
+        .map((category: Category) => category.questions.length)
+        .reduce((sum, length) => sum + length, 0);
 
       state = {
         categories: catalogue.categories.map(category => (
@@ -43,7 +48,8 @@ export class StateManager {
         )),
         currentCategoryIndex: 0,
         currentQuestionIndex: randomQuestionIndex,
-        catalogueHash: catalogue.hash
+        catalogueHash: catalogue.hash,
+        total,
       };
     }
 
@@ -177,7 +183,6 @@ export class StateManager {
     }
   }
 
-  //TODO: disable button if cat is empty
   setNextRandom() {
     const questionPool = this.getCurrentCategoryState().questions.filter((question) => !question.asked) || [];
 

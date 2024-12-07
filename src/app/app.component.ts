@@ -1,4 +1,4 @@
-import {Component, effect, inject, signal} from '@angular/core';
+import {Component, computed, effect, inject, signal} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import {StateManager} from '../services/state-manager.service';
 import {Catalogue, Question} from '../services/Catalogue.interface';
@@ -43,6 +43,7 @@ export class AppComponent {
   readonly catalogueSignal = signal<Catalogue>(CatalogueLoader.EMPTY_CATALOGUE);
   selectAll = true;
 
+  protected readonly Math = Math;
   protected readonly faArrowRight = faArrowRight;
   protected readonly faArrowLeft = faArrowLeft;
   protected readonly faRandom = faRandom;
@@ -106,4 +107,19 @@ export class AppComponent {
       this.stateManager.reset();
     }
   }
+
+  notAskedCount = computed(() => {
+    return this.stateSignal().categories
+      .map((category: CategoryState) => category.questions.filter(question => !question.asked).length)
+      .reduce((sum, length) => sum + length, 0);
+  })
+
+  currentCategoryAllAsked = computed(() => {
+    try {
+      const currentCategoryState = this.stateManager.getCurrentCategoryState();
+      return currentCategoryState.questions.map(question => question.asked).every(Boolean);
+    } catch (e) {
+      return true;
+    }
+  })
 }

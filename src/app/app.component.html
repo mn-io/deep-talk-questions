@@ -8,10 +8,14 @@
       <button (click.throttle)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter
         <fa-icon [icon]="faArrowRight"></fa-icon>
       </button>
-      <button (click.throttle)=randomHandler() accesskey="r" title="[ALT+Shift+r]">Zufall Kat.
+      <button (click.throttle)=randomHandler() accesskey="r" title="[ALT+Shift+r]"
+              [disabled]="currentCategoryAllAsked()">
+        Zufall Kat.
         <fa-icon [icon]="faRandom"></fa-icon>
       </button>
-      <button (click.throttle)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]">Zufall Alle
+      <button (click.throttle)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]"
+              [disabled]="notAskedCount() === 0">
+        Zufall Alle
         <fa-icon [icon]="faRandom"></fa-icon>
       </button>
     </div>
@@ -56,10 +60,13 @@
         }
       </div>
 
-      <button (click)=clearState() class="clearButton">zurücksetzen
-        <fa-icon [icon]="faArrowRotateBack"></fa-icon>
-      </button>
-
+      <div class="last_row">
+        {{ notAskedCount() }} noch offen von {{ this.stateSignal().total }}
+        (≈ {{ Math.round(notAskedCount() * 10000 / this.stateSignal().total) / 100 }}%)
+        <button (click)=clearState() class="clearButton">zurücksetzen
+          <fa-icon [icon]="faArrowRotateBack"></fa-icon>
+        </button>
+      </div>
     </div>
 
     <div class="disclaimer">
