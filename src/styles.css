@@ -44,7 +44,9 @@ span.nowrap {
   white-space: nowrap;
 }
 
-/*label.labelSelect > span {*/
-/*  font-size: 1.5em;*/
-/*  vertical-align: middle;*/
-/*}*/
+img.counter {
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  display: inline;
+}
