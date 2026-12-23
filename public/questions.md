@@ -89,7 +89,7 @@
 
 - Welches Talent hättest du gerne?
 
-- Kannst du bebaupten, vollkommen glücklich zu sein? Wenn nein, welche Sache fehlt Dir noch zu absolutem Glück?
+- Kannst du behaupten, vollkommen glücklich zu sein? Wenn nein, welche Sache fehlt Dir noch zu absolutem Glück?
 - Was ist die größte Veränderung, die du gerne in deinem Leben machen würdest?
 
 - Wie stellst du dir dein Leben in 10 Jahren vor?
@@ -119,7 +119,7 @@
 - Glaubst du, dass die Welt besser oder schlechter wird?
 - Glaubst du an Glück und Pech?
 - Warum ist die Scheidungsrate heute deutlich höher als früher?
-- Was können Frauen besser als Männer? Oder andersherum
+- Was können Frauen besser als Männer? Oder andersherum?
 
 - Welche unwahre Sache hast du für eine sehr lange Zeit geglaubt?
 - Was ist das moralisch Verwerflichste, das du regelmäßig tust?
@@ -180,7 +180,7 @@
 - Wenn du etwas daran ändern könntest, wie du aufgezogen wurdest, was wäre das?
 - Erzähle deinem Gegenüber innerhalb von 4 Minuten deine Lebensgeschichte - so detailreich wie möglich!
 - Wenn du morgen aufwachst und eine Eigenschaft oder Fähigkeit dazu gewonnen hast, welche hättest du dann gerne?
-- Wenn eine Kristallkugel dir die Wahrheit über dich, dein Leben, deine Zukunft oder irgendetwas sonst verraten könnte, was würdet du wissen wollen?
+- Wenn eine Kristallkugel dir die Wahrheit über dich, dein Leben, deine Zukunft oder irgendetwas sonst verraten könnte, was würdest du wissen wollen?
 - Gibt es etwas, von dem du schon lange träumst, es zu tun? Warum hast du es noch nicht getan?
 - Was ist deine größte Leistung in deinem Leben?
 - Was schätzt du an einer Freundschaft am meisten?
@@ -188,14 +188,14 @@
 - Was ist deine schrecklichste Erinnerung?
 - Wenn du wüsstest, dass du in einem Jahr plötzlich sterben wirst, würdest du irgendetwas daran ändern, wie du jetzt lebst? Warum?
 - Was bedeutet dir Freundschaft?
-- Welche Rolle spiele Liebe und Zuneigung in deinem Leben?
+- Welche Rolle spielen Liebe und Zuneigung in deinem Leben?
 - Wechselt euch ab, jeweils 5 positive Eigenschaften eures Gegenübers aufzuzählen.
 - Wie nahe und warmherzig ist deine Familie? Glaubst du, dass deine Kindheit glücklicher war, als die anderer Menschen?
 - Wie ist die Beziehung zu deiner Mutter?
 - Macht jeweils 3 wahre Aussagen, die "wir" beinhalten. Beispielsweise: "Wir sind beide in diesem Raum und fühlen ..."
 - Vervollständige diesen Satz: Ich wünschte ich hätte jemanden, mit dem ich ... teilen kann.
 - Wenn du ein enger Freund deines Gegenübers werden solltest, was wäre wichtig für sie oder ihn über dich zu wissen?
-- Sag deinem Gegenüber, was du an ihm oder ihr magst. Sei dabei sehr ehrlich und sag etwas, dass du wahrscheinlich nicht zu jemandem, den du gerade getroffen hast, sagen würdest.
+- Sag deinem Gegenüber, was du an ihm oder ihr magst. Sei dabei sehr ehrlich und sag etwas, das du wahrscheinlich nicht zu jemandem, den du gerade getroffen hast, sagen würdest.
 - Teile einen peinlichen Moment deines Lebens.
 - Wann hast du zuletzt vor einer anderen Person geweint? Und wann alleine?
 - Was magst du jetzt schon an deinem Gegenüber?
