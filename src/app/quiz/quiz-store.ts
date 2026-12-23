@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { CatalogueLoader } from './catalogue-loader.service';
 import { Catalogue, State } from './models';
 import * as quiz from './quiz-state';
-import { StateStorage } from './state-storage.service';
+import { StateStorage } from './state-storage';
 
 export type Status = 'loading' | 'ready' | 'error';
 

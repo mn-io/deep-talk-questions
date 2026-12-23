@@ -10,11 +10,12 @@
 
   <div class="category-content">
     <input
+      #box
       type="checkbox"
       class="selector"
       id="category_{{ category().index }}"
       [checked]="categoryState().selected"
-      (change)="selectedChange.emit($any($event.target).checked)"
+      (change)="selectedChange.emit(box.checked)"
     />
     <button
       type="button"

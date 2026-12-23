@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { ClickThrottleDirective } from './click-throttle.directive';
+import { ClickThrottle } from './click-throttle';
 
 @Component({
-  imports: [ClickThrottleDirective],
+  imports: [ClickThrottle],
   template: '<button type="button" (appThrottleClick)="clicks = clicks + 1">x</button>',
 })
 class HostComponent {
   clicks = 0;
 }
 
-describe('ClickThrottleDirective', () => {
+describe('ClickThrottle', () => {
   afterEach(() => vi.useRealTimers());
 
   it('ignores repeated clicks within 500 ms', () => {

@@ -7,17 +7,17 @@ import {
   faHeart,
   faRandom,
 } from '@fortawesome/free-solid-svg-icons';
-import { CatalogueItemComponent } from './catalogue-item/catalogue-item.component';
-import { ClickThrottleDirective } from './click-throttle.directive';
-import { QuizStore } from './quiz/quiz.store';
+import { CatalogueItem } from './catalogue-item/catalogue-item';
+import { ClickThrottle } from './click-throttle';
+import { QuizStore } from './quiz/quiz-store';
 
 @Component({
   selector: 'app-root',
-  imports: [CatalogueItemComponent, ClickThrottleDirective, FaIconComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
+  imports: [CatalogueItem, ClickThrottle, FaIconComponent],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class AppComponent {
+export class App {
   protected readonly store = inject(QuizStore);
   private readonly question = viewChild<ElementRef<HTMLElement>>('question');
 

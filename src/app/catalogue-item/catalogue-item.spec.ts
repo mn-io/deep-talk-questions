@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { parseCatalogue } from '../quiz/catalogue-parser';
 import { createState } from '../quiz/quiz-state';
-import { CatalogueItemComponent } from './catalogue-item.component';
+import { CatalogueItem } from './catalogue-item';
 
-describe('CatalogueItemComponent', () => {
+describe('CatalogueItem', () => {
   const catalogue = parseCatalogue('# Erste\n- eins?\n- zwei?');
 
   async function render() {
-    const fixture = TestBed.createComponent(CatalogueItemComponent);
+    const fixture = TestBed.createComponent(CatalogueItem);
     fixture.componentRef.setInput('category', catalogue.categories[0]);
     fixture.componentRef.setInput('categoryState', createState(catalogue, () => 0).categories[0]);
     await fixture.whenStable();

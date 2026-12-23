@@ -66,11 +66,12 @@
         <p>Kategorien</p>
 
         <input
+          #allBox
           type="checkbox"
           id="question_all"
           class="selector"
           [checked]="store.allSelected()"
-          (change)="store.setAllSelected($any($event.target).checked)"
+          (change)="store.setAllSelected(allBox.checked)"
         />
         <label for="question_all">
           [<fa-icon [icon]="faArrowLeft" /> zurück] / [weiter <fa-icon [icon]="faArrowRight" />] /

@@ -1,11 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { AppComponent } from './app.component';
+import { App } from './app';
 import { CATALOGUE_URL } from './quiz/catalogue-loader.service';
-import { StateStorage } from './quiz/state-storage.service';
+import { StateStorage } from './quiz/state-storage';
 
-describe('AppComponent', () => {
+describe('App', () => {
   async function render() {
     TestBed.configureTestingModule({
       providers: [
@@ -14,7 +14,7 @@ describe('AppComponent', () => {
         { provide: StateStorage, useValue: { load: () => null, save: () => undefined } },
       ],
     });
-    const fixture = TestBed.createComponent(AppComponent);
+    const fixture = TestBed.createComponent(App);
     const http = TestBed.inject(HttpTestingController);
     const element: HTMLElement = fixture.nativeElement;
     const respond = async (body: string, status = 200) => {

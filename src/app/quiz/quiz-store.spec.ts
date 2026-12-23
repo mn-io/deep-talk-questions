@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { CATALOGUE_URL } from './catalogue-loader.service';
-import { QuizStore } from './quiz.store';
+import { QuizStore } from './quiz-store';
 
 // Node's own `localStorage` global hides the one from jsdom and is unusable without a file.
 function memoryStorage() {

@@ -7,10 +7,10 @@ import { openQuestions } from '../quiz/quiz-state';
 @Component({
   selector: 'app-catalogue-item',
   imports: [FaIconComponent],
-  templateUrl: './catalogue-item.component.html',
-  styleUrl: './catalogue-item.component.css',
+  templateUrl: './catalogue-item.html',
+  styleUrl: './catalogue-item.css',
 })
-export class CatalogueItemComponent {
+export class CatalogueItem {
   readonly category = input.required<Category>();
   readonly categoryState = input.required<CategoryState>();
   readonly highlighted = input(false);
