@@ -1,41 +1,44 @@
-# DeepTalkQuestionsApp
+# Deep Talk Questions
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.2.
+A single-page app that shows German conversation questions, one at a time, and remembers which ones have been asked.
 
-## Development server
+**Contents:** [Features](#features) · [Run](#run) · [Questions](#questions) · [Deploy](#deploy) · [Development](#development)
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Step through questions or pick a random one, within a category or across the selected ones
+- Select categories, or pick a question from a list
+- Progress is kept in the browser (`localStorage`); no backend
+- Keyboard shortcuts (access keys `p`, `n`, `r`, `a`), dark mode
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Needs Node as in `.nvmrc`.
 
 ```bash
-ng generate --help
+npm ci
+npm start   # http://localhost:4200
 ```
 
-## Building
+## Questions
 
-To build the project run:
+Edit `public/questions.md`: `#` starts a category, `-` is a question, other lines are ignored.
+
+```markdown
+## Selbstreflexion
+- Wie gut kennst du dich selbst?
+```
+
+**Any change to this file resets every user's progress**, because saved state is bound to the file's hash.
+
+## Deploy
 
 ```bash
-ng build
+./aws-deploy.sh   # builds and syncs to S3; needs a configured AWS CLI
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The sync deletes files in the bucket that are not part of the build.
 
-## Additional Resources
+## Development
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Commands, structure and conventions: [AGENTS.md](AGENTS.md).

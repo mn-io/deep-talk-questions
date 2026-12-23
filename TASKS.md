@@ -1,18 +1,21 @@
 # Review task list (2026-12-23)
 
+All tasks are done except **9** (keep progress when `questions.md` changes), which was left out on request.
+The tables below describe the findings before the work.
+
 **Contents:** [Fix first](#1-fix-first) · [Upgrade](#2-upgrade) · [Bugs](#3-bugs) · [Cleanup](#4-cleanup) · [Optional](#5-optional)
 
-Status: **verified** = reproduced by running it, **read** = found in the code only.
+Checked: **verified** = reproduced by running it, **read** = found in the code only.
 
 ## 1. Fix first
 
-| # | Task | Why | Status |
+| # | Task | Why | Checked |
 |---|---|---|---|
 | 1 | `aws-deploy.sh`: add `set -euo pipefail`, build with the local CLI | No error check: if the build and then `cd` fail, `aws s3 sync .` uploads the whole repo, including `.git`, to the bucket. A failed build with an old `dist/` deploys stale files | read |
 
 ## 2. Upgrade
 
-| # | Task | Detail | Status |
+| # | Task | Detail | Checked |
 |---|---|---|---|
 | 2 | Angular 19 → 22, one major at a time with `ng update` | Needs TypeScript 6.0 and Node ^22.22.3, ^24.15 or >=26 (local: 26.13.1). 9 audit findings in production deps, 94 in total | verified |
 | 3 | FontAwesome 6 → 7, `angular-fontawesome` 1 → 5 | Version 5 is the one for Angular 22 | verified |
@@ -22,11 +25,11 @@ Status: **verified** = reproduced by running it, **read** = found in the code on
 
 ## 3. Bugs
 
-| # | Task | Symptom | Status |
+| # | Task | Symptom | Checked |
 |---|---|---|---|
 | 7 | Make state updates immutable, derive with `computed` | `asked` and `selected` are changed in place; the current question is saved one step late. Breaks with OnPush/zoneless | verified |
 | 8 | Handle invalid saved state | Broken `localStorage` entry: empty app, "Nr. 1 von 0", "≈ NaN%", until storage is cleared by hand | verified |
-| 9 | Keep progress when `questions.md` changes | Any edit, even a typo fix, resets all progress | read |
+| 9 | **Skipped:** keep progress when `questions.md` changes | Any edit, even a typo fix, resets all progress | read |
 | 10 | Handle failed loading of `questions.md` | No error message, same empty screen | read |
 | 11 | "Zufall Alle" must respect the selection | With no category selected the button stays enabled and does nothing | verified |
 | 12 | Disable "zurück"/"weiter" at the ends | Buttons do nothing without feedback | read |
