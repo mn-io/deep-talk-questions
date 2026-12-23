@@ -3,7 +3,7 @@ import {Component, computed, effect, inject, signal} from '@angular/core';
 import {StateManager} from '../services/state-manager.service';
 import {Catalogue, Question} from '../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
-import {CommonModule} from '@angular/common';
+
 import {CatalogueItemComponent} from './catalogue-item/catalogue-item.component';
 import {CategoryState} from '../services/State.interface';
 import {CatalogueLoader} from '../services/catalogue-loader.service';
@@ -14,13 +14,11 @@ import {ClickThrottleDirective} from './click-throttle.directive';
 @Component({
   selector: 'app-root',
   imports: [
-    // RouterOutlet,
     FormsModule,
-    CommonModule,
     CatalogueItemComponent,
     FontAwesomeModule,
-    ClickThrottleDirective,
-  ],
+    ClickThrottleDirective
+],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
   standalone: true,
