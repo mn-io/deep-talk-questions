@@ -47,6 +47,11 @@ export function markAsked(state: State): State {
   }));
 }
 
+/** Another tab's asked questions and selection, keeping this tab's position. */
+export function adoptProgress(state: State, other: State): State {
+  return markAsked({ ...state, categories: other.categories });
+}
+
 export function goTo(state: State, categoryIndex: number, questionIndex: number): State {
   return markAsked({
     ...state,

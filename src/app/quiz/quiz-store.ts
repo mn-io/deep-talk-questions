@@ -1,5 +1,5 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { CatalogueLoader } from './catalogue-loader.service';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { catalogueResource } from './catalogue-resource';
 import { Catalogue, State } from './models';
 import * as quiz from './quiz-state';
 import { StateStorage } from './state-storage';
@@ -13,14 +13,13 @@ interface Session {
 
 @Injectable({ providedIn: 'root' })
 export class QuizStore {
-  private readonly loader = inject(CatalogueLoader);
+  private readonly catalogue = catalogueResource();
   private readonly storage = inject(StateStorage);
 
   private readonly session = signal<Session | null>(null);
-  private readonly failed = signal(false);
 
   readonly status = computed<Status>(() =>
-    this.session() ? 'ready' : this.failed() ? 'error' : 'loading',
+    this.session() ? 'ready' : this.catalogue.error() ? 'error' : 'loading',
   );
   readonly categories = computed(() => this.session()?.catalogue.categories ?? []);
   readonly state = computed(() => this.session()?.state ?? null);
@@ -48,15 +47,24 @@ export class QuizStore {
     false,
   );
 
-  load(): void {
-    this.failed.set(false);
-    this.loader.load().subscribe({
-      next: (catalogue) => this.start(catalogue),
-      error: (error) => {
-        console.error(error);
-        this.failed.set(true);
-      },
+  constructor() {
+    effect(() => {
+      if (this.catalogue.hasValue()) {
+        const catalogue = this.catalogue.value();
+        untracked(() => this.start(catalogue));
+      }
     });
+    effect(() => {
+      const error = this.catalogue.error();
+      if (error) {
+        console.error(error);
+      }
+    });
+    this.storage.onExternalSave((saved) => this.adopt(saved));
+  }
+
+  retry() {
+    this.catalogue.reload();
   }
 
   next() {
@@ -100,6 +108,14 @@ export class QuizStore {
       ? quiz.markAsked(saved)
       : quiz.createState(catalogue);
     this.commit(catalogue, state);
+  }
+
+  /** Another tab saved: take over its progress. Not saved back, or the tabs would ping-pong. */
+  private adopt(saved: unknown) {
+    const session = this.session();
+    if (session && quiz.isStateFor(saved, session.catalogue)) {
+      this.session.set({ ...session, state: quiz.adoptProgress(session.state, saved) });
+    }
   }
 
   private apply(transition: (state: State) => State) {

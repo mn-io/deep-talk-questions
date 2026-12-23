@@ -37,10 +37,10 @@ Run test, lint and build before claiming a change works.
 | `quiz/catalogue-loader.service.ts` | Fetches `questions.md`                                 |
 | `quiz/quiz-state.ts`               | Pure state transitions; all game rules                 |
 | `quiz/state-storage.service.ts`    | Reads and writes `localStorage`                        |
-| `quiz/quiz.store.ts`               | Signal store: loading, derived values, actions         |
-| `app.component.*`                  | Page layout, navigation, reset                         |
+| `quiz/quiz-store.ts`               | Signal store: loading, derived values, actions         |
+| `app.*`                            | Page layout, navigation, reset                         |
 | `catalogue-item/`                  | One category; presentational (inputs and outputs only) |
-| `click-throttle.directive.ts`      | `(appThrottleClick)` output                            |
+| `click-throttle.ts`                | `(appThrottleClick)` output                            |
 
 Data flows one way: component → store action → `quiz-state` function → new state → saved.
 
@@ -50,16 +50,18 @@ Data flows one way: component → store action → `quiz-state` function → new
 - The shown question is always marked as asked.
 - The persisted `State` shape, the storage key `state` and the SHA-224 hash of the file must stay compatible, or users lose their progress.
 - Saved state is untrusted: it goes through `isStateFor` before use.
+- Progress from another tab is adopted, never saved back (the tabs would ping-pong).
 
 ## Conventions
 
 - New rules go into `quiz-state.ts` as pure functions with a spec; randomness is injected (`Random`).
+- File and class names follow the current Angular style guide: no `.component` or `.service` suffix.
 - Components hold no game logic and do not touch `localStorage`.
 - Colors that differ between light and dark use `light-dark()` in `src/styles.css`.
 
 ## Pitfalls
 
-- Node 25+ has its own `localStorage` global that hides jsdom's: stub it in tests (see `quiz.store.spec.ts`).
+- Node 25+ has its own `localStorage` global that hides jsdom's: stub it in tests (see `quiz-store.spec.ts`).
 - `src/index.html` loads a visit counter image from a live endpoint. Block that request in automated browser checks.
 - `public/questions.md` is excluded from Prettier.
 

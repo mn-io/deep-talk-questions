@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { CATALOGUE_URL } from './quiz/catalogue-loader.service';
+import { CATALOGUE_URL } from './quiz/catalogue-resource';
 import { StateStorage } from './quiz/state-storage';
 
 describe('App', () => {
@@ -11,13 +11,17 @@ describe('App', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: StateStorage, useValue: { load: () => null, save: () => undefined } },
+        {
+          provide: StateStorage,
+          useValue: { load: () => null, save: () => undefined, onExternalSave: () => undefined },
+        },
       ],
     });
     const fixture = TestBed.createComponent(App);
     const http = TestBed.inject(HttpTestingController);
     const element: HTMLElement = fixture.nativeElement;
     const respond = async (body: string, status = 200) => {
+      TestBed.tick();
       http.expectOne(CATALOGUE_URL).flush(body, { status, statusText: String(status) });
       await fixture.whenStable();
     };

@@ -53,7 +53,7 @@
         </p>
       } @else if (store.status() === 'error') {
         <p class="data" role="alert">Die Fragen konnten nicht geladen werden.</p>
-        <p class="data"><button type="button" (click)="store.load()">erneut versuchen</button></p>
+        <p class="data"><button type="button" (click)="store.retry()">erneut versuchen</button></p>
       } @else {
         <p class="data">Fragen werden geladen …</p>
       }

@@ -27,10 +27,6 @@ export class App {
   protected readonly faArrowRotateBack = faArrowRotateBack;
   protected readonly faHeart = faHeart;
 
-  constructor() {
-    this.store.load();
-  }
-
   pickQuestion(categoryIndex: number, questionIndex: number) {
     this.store.goTo(categoryIndex, questionIndex);
     this.question()?.nativeElement.scrollIntoView({ block: 'nearest' });
