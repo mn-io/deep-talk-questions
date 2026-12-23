@@ -1,4 +1,4 @@
-import {Component, computed, effect, inject, signal} from '@angular/core';
+import {Component, computed, effect, inject, signal, ChangeDetectionStrategy} from '@angular/core';
 // import { RouterOutlet } from '@angular/router';
 import {StateManager} from '../services/state-manager.service';
 import {Catalogue, Question} from '../services/Catalogue.interface';
@@ -21,6 +21,7 @@ import {ClickThrottleDirective} from './click-throttle.directive';
 ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class AppComponent {

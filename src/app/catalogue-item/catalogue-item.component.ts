@@ -1,4 +1,4 @@
-import {Component, computed, EventEmitter, inject, input, Output, signal} from '@angular/core';
+import {Component, computed, EventEmitter, inject, input, Output, signal, ChangeDetectionStrategy} from '@angular/core';
 import {Category, Question} from '../../services/Catalogue.interface';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -16,6 +16,7 @@ import {FaIconComponent} from '@fortawesome/angular-fontawesome';
   ],
   templateUrl: './catalogue-item.component.html',
   styleUrl: './catalogue-item.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class CatalogueItemComponent {
