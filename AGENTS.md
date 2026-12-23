@@ -62,7 +62,6 @@ Data flows one way: component → store action → `quiz-state` function → new
 ## Pitfalls
 
 - Node 25+ has its own `localStorage` global that hides jsdom's: stub it in tests (see `quiz-store.spec.ts`).
-- `src/index.html` loads a visit counter image from a live endpoint. Block that request in automated browser checks.
 - `public/questions.md` is excluded from Prettier.
 
 ## Workflow
