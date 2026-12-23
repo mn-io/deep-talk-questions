@@ -36,7 +36,11 @@
       <ul>
         @for (question of category().questions; track question.index) {
           <li [class.question-asked]="categoryState().questions[question.index].asked">
-            <button type="button" class="question-link" (click)="questionPicked.emit(question.index)">
+            <button
+              type="button"
+              class="question-link"
+              (click)="questionPicked.emit(question.index)"
+            >
               {{ question.value }}
             </button>
           </li>

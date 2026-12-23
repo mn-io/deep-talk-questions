@@ -100,9 +100,7 @@ export function openCount(state: State): number {
 
 export function randomInCategory(state: State, random: Random = Math.random): State {
   const pool = openQuestions(state.categories[state.currentCategoryIndex]);
-  return pool.length
-    ? goTo(state, state.currentCategoryIndex, pick(pool, random).index)
-    : state;
+  return pool.length ? goTo(state, state.currentCategoryIndex, pick(pool, random).index) : state;
 }
 
 export function hasOpenInSelection(state: State): boolean {

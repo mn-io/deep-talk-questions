@@ -1,0 +1,5 @@
+dist
+.angular
+package-lock.json
+public/questions.md
+TASKS.md

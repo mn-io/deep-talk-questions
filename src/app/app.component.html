@@ -47,8 +47,9 @@
       @if (store.current(); as current) {
         <p class="value">{{ current.question.value }}</p>
         <p class="data">
-          (Nr. {{ current.question.index + 1 }} von {{ current.category.questions.length }} in
-          »{{ current.category.index + 1 }}. - {{ current.category.name }}«)
+          (Nr. {{ current.question.index + 1 }} von {{ current.category.questions.length }} in »{{
+            current.category.index + 1
+          }}. - {{ current.category.name }}«)
         </p>
       } @else if (store.status() === 'error') {
         <p class="data" role="alert">Die Fragen konnten nicht geladen werden.</p>
