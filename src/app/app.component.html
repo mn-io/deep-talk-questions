@@ -1,88 +1,107 @@
 <main class="main">
   <div class="content">
-    <div class="nav">
-      <button (click.throttle)=prevHandler() accesskey="p" title="[ALT+Shift+p]">
-        <fa-icon [icon]="faArrowLeft"></fa-icon>
+    <nav class="nav">
+      <button
+        type="button"
+        accesskey="p"
+        title="[ALT+Shift+p]"
+        [disabled]="!store.hasPrevious()"
+        (appThrottleClick)="store.previous()"
+      >
+        <fa-icon [icon]="faArrowLeft" />
         zurück
       </button>
-      <button (click.throttle)=nextHandler() accesskey="n" title="[ALT+Shift+n]">weiter
-        <fa-icon [icon]="faArrowRight"></fa-icon>
+      <button
+        type="button"
+        accesskey="n"
+        title="[ALT+Shift+n]"
+        [disabled]="!store.hasNext()"
+        (appThrottleClick)="store.next()"
+      >
+        weiter
+        <fa-icon [icon]="faArrowRight" />
       </button>
-      <button (click.throttle)=randomHandler() accesskey="r" title="[ALT+Shift+r]"
-              [disabled]="currentCategoryAllAsked()">
+      <button
+        type="button"
+        accesskey="r"
+        title="[ALT+Shift+r]"
+        [disabled]="!store.hasOpenInCategory()"
+        (appThrottleClick)="store.randomInCategory()"
+      >
         Zufall Kat.
-        <fa-icon [icon]="faRandom"></fa-icon>
+        <fa-icon [icon]="faRandom" />
       </button>
-      <button (click.throttle)=randomAllHandler() accesskey="a" title="[ALT+Shift+a]"
-              [disabled]="notAskedCount() === 0">
+      <button
+        type="button"
+        accesskey="a"
+        title="[ALT+Shift+a]"
+        [disabled]="!store.hasOpenInSelection()"
+        (appThrottleClick)="store.randomFromSelection()"
+      >
         Zufall Alle
-        <fa-icon [icon]="faRandom"></fa-icon>
+        <fa-icon [icon]="faRandom" />
       </button>
-    </div>
+    </nav>
 
-    <div class="question">
-      @if (getCurrentQuestion(); as question) {
-        <p class="value">
-          {{ question.value }}
-        </p>
+    <div class="question" #question aria-live="polite">
+      @if (store.current(); as current) {
+        <p class="value">{{ current.question.value }}</p>
         <p class="data">
-          (Nr. {{ question.index + 1 }} von {{ question.category.questions.length }} in
-          »{{ question.category.index + 1 }}. - {{ question.category.name }}«)
+          (Nr. {{ current.question.index + 1 }} von {{ current.category.questions.length }} in
+          »{{ current.category.index + 1 }}. - {{ current.category.name }}«)
         </p>
+      } @else if (store.status() === 'error') {
+        <p class="data" role="alert">Die Fragen konnten nicht geladen werden.</p>
+        <p class="data"><button type="button" (click)="store.load()">erneut versuchen</button></p>
+      } @else {
+        <p class="data">Fragen werden geladen …</p>
       }
     </div>
 
     <div class="divider"></div>
 
-    <div class="system">
+    @if (store.state(); as state) {
       <div class="categories">
-
         <p>Kategorien</p>
 
-        <input type="checkbox"
-               name="question_all"
-               id="question_all"
-               class="padded-list selector"
-               value="question_all"
-               [(ngModel)]=selectAll
-               (change)=toggleSelectAll()
-        ><label for="question_all" class="labelSelect">
-        [
-        <fa-icon [icon]="faArrowLeft"></fa-icon>
-        zurück] /
-        [weiter
-        <fa-icon [icon]="faArrowRight"></fa-icon>
-        ] /
-        [Zufall Alle
-        <fa-icon [icon]="faRandom"></fa-icon>
-        ]
-        : Alle Kategorien auswählen</label>
+        <input
+          type="checkbox"
+          id="question_all"
+          class="selector"
+          [checked]="store.allSelected()"
+          (change)="store.setAllSelected($any($event.target).checked)"
+        />
+        <label for="question_all">
+          [<fa-icon [icon]="faArrowLeft" /> zurück] / [weiter <fa-icon [icon]="faArrowRight" />] /
+          [Zufall Alle <fa-icon [icon]="faRandom" />] : Alle Kategorien auswählen
+        </label>
 
-        @for (category of catalogueSignal().categories; track category.index) {
+        @for (category of store.categories(); track category.index) {
           <app-catalogue-item
-            [category]=category
-            [categoryState]=stateSignal().categories[category.index]
-            (checkboxChange)=onCheckboxChange()
-          >
-          </app-catalogue-item>
+            [category]="category"
+            [categoryState]="state.categories[category.index]"
+            [highlighted]="state.currentCategoryIndex === category.index"
+            (selectedChange)="store.setSelected(category.index, $event)"
+            (questionPicked)="pickQuestion(category.index, $event)"
+          />
         }
       </div>
 
       <div class="last_row">
-        {{ notAskedCount() }} noch offen von {{ this.stateSignal().total }}
-        (≈ {{ Math.round(notAskedCount() * 10000 / this.stateSignal().total) / 100 }}%)
-        <button (click)=clearState() class="clearButton">zurücksetzen
-          <fa-icon [icon]="faArrowRotateBack"></fa-icon>
+        <span>
+          {{ store.openCount() }} noch offen von {{ store.total() }} (≈ {{ store.openPercent() }}%)
+        </span>
+        <button type="button" class="clearButton" (click)="clearState()">
+          zurücksetzen
+          <fa-icon [icon]="faArrowRotateBack" />
         </button>
       </div>
-    </div>
+    }
 
     <div class="disclaimer">
       Made with
-      <fa-icon [icon]="faHeart"></fa-icon>
+      <fa-icon [icon]="faHeart" />
       by Mario.
     </div>
   </div>
 </main>
-
-<!-- <router-outlet /> -->

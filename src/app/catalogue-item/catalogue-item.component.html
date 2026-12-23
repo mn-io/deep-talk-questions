@@ -1,44 +1,47 @@
-@if (category(); as category) {
-  <div class="category">
-    <div class="category-description" [ngClass]="{'current': highlighted()}">
-      »{{ category.index + 1 }}. - {{ category.name }}«
-      <span class="nowrap">({{ notAskedCount() }} noch offen von {{ category.questions.length }})</span>
-    </div>
+<div class="category">
+  <label
+    class="category-description"
+    [class.current]="highlighted()"
+    for="category_{{ category().index }}"
+  >
+    »{{ category().index + 1 }}. - {{ category().name }}«
+    <span class="nowrap">({{ openCount() }} noch offen von {{ category().questions.length }})</span>
+  </label>
 
-    <div class="category-content">
-      <input type="checkbox"
-             name="question_no_{{ category.index }}"
-             id="question_no_{{ category.index }}"
-             value="question_no_{{ category.index }}"
-             [(ngModel)]=categoryState().selected
-             (change)=onCheckboxChange()
-             class="selector"
-      >
-      <button (click)=collapseHandler() class="collapsor">
-        @if (collapsed()) {
-          Fragen auswählen
-          <fa-icon [icon]="faChevronDown"></fa-icon>
-        } @else {
-          Fragen verbergen
-          <fa-icon [icon]="faChevronUp"></fa-icon>
-        }
-      </button>
-
-      @if (category.questions; as questions) {
-        @if (!collapsed()) {
-          <div class="hint">
-            (Fragen sind anklickbar)
-          </div>
-        }
-        <ul [ngClass]="{'questions-collapsed': collapsed()}">
-          @for (question of questions; track question.index) {
-            <li [ngClass]="{'question-asked': categoryState().questions[question.index].asked}"
-                (click)=selectQuestion(question)>
-              {{ question.value }}
-            </li>
-          }
-        </ul>
+  <div class="category-content">
+    <input
+      type="checkbox"
+      class="selector"
+      id="category_{{ category().index }}"
+      [checked]="categoryState().selected"
+      (change)="selectedChange.emit($any($event.target).checked)"
+    />
+    <button
+      type="button"
+      class="collapsor"
+      [attr.aria-expanded]="!collapsed()"
+      (click)="toggleCollapsed()"
+    >
+      @if (collapsed()) {
+        Fragen auswählen
+        <fa-icon [icon]="faChevronDown" />
+      } @else {
+        Fragen verbergen
+        <fa-icon [icon]="faChevronUp" />
       }
-    </div>
+    </button>
+
+    @if (!collapsed()) {
+      <div class="hint">(Fragen sind anklickbar)</div>
+      <ul>
+        @for (question of category().questions; track question.index) {
+          <li [class.question-asked]="categoryState().questions[question.index].asked">
+            <button type="button" class="question-link" (click)="questionPicked.emit(question.index)">
+              {{ question.value }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
   </div>
-}
+</div>

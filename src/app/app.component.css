@@ -1,44 +1,41 @@
 :host {
-  --colorful-background: radial-gradient(
-    circle at 100% 0%, rgb(94, 138, 243) 15%, rgb(243, 61, 223)
-  );
-
+  --colorful-background: radial-gradient(circle at 100% 0%, rgb(94 138 243) 15%, rgb(243 61 223));
   --colorful-background--inverse: radial-gradient(
-    circle at 0% 100%, rgb(94, 138, 243) 15%, rgb(243, 61, 223)
+    circle at 0% 100%,
+    rgb(94 138 243) 15%,
+    rgb(243 61 223)
   );
 }
 
 .content {
-  padding: 5px;
-  flex-direction: column;
-  width: 600px;
+  box-sizing: border-box;
   display: flex;
-  justify-content: space-around;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  padding: 5px;
 }
 
-@media screen and (max-width: 600px) {
-  .content {
-    width: max-content;
+.nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 2%;
+}
+
+@media (max-width: 500px) {
+  .nav {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 .nav > button {
-  width: 22%;
   background-image: var(--colorful-background);
   border: 1px solid gray;
-  height: 2em;
-  margin-left: 2%;
-  margin-right: 2%;
   color: #fff;
 }
 
-.nav > button:nth-of-type(1) {
+.nav > button:first-of-type {
   background-image: var(--colorful-background--inverse);
-  margin-left: 0;
-}
-
-.nav > button:last-of-type {
-  margin-right: 0;
 }
 
 .selector {
@@ -48,25 +45,25 @@
 .question {
   text-wrap: balance;
   min-height: 200px;
-  margin-top: 3rem;
+  margin: 3rem 0;
   padding: 5px;
-  margin-bottom: 3rem;
 }
 
 .question > p {
   text-align: center;
   hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .question > p.value {
   margin-bottom: 0;
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
 }
 
 .question > p.data {
   margin-top: 1rem;
-  color: gray;
-  font-size: 1.5rem;
+  color: var(--muted-color);
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
 }
 
 .divider {
@@ -75,33 +72,34 @@
   background: var(--colorful-background);
 }
 
-
 .categories > p {
   font-size: 2rem;
   margin-bottom: 1rem;
 }
 
 .last_row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
   line-height: 2em;
 }
 
-button.clearButton {
-  float: right;
+.clearButton {
   min-width: 150px;
+  margin-left: auto;
 }
 
 .disclaimer {
   font-size: 0.8rem;
-  color: gray;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  margin: 2rem 0;
   text-align: center;
   background: var(--colorful-background);
-  -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 
   fa-icon {
-    color: rgba(255, 0, 0, 0.55);
+    color: rgb(255 0 0 / 55%);
   }
 }
-
