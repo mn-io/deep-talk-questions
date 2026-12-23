@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
+# Build the app and upload it to S3. Usage: ./aws-deploy.sh [-h]
+# Needs the AWS CLI, configured with `aws configure` (region eu-central-1).
+set -euo pipefail
 
-# https://stackoverflow.com/questions/4774054/reliable-way-for-a-bash-script-to-get-the-full-path-to-itself
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  sed -n '2,3s/^# //p' "$0"
+  exit 0
+fi
+
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-ng build
+readonly BUCKET="s3://deep-talk-app.mnio.net/"
+readonly OUT="dist/deep-talk-questions-app/browser"
 
-cd dist/deep-talk-questions-app/browser
+rm -rf dist
+npm run build
 
-# https://us-east-1.console.aws.amazon.com/iam/home?region=eu-central-1#/users/details/cli-s3-access/create-access-key
-# ➜  ~ aws configure
-# AWS Access Key ID [None]: AKIAT...
-# AWS Secret Access Key [None]: ARSly9Uc...
-# Default region name [None]: eu-central-1
-# Default output format [None]: 
-
-aws s3 sync . s3://deep-talk-app.mnio.net/
+# Files without a content hash in their name must be revalidated by browsers.
+aws s3 sync "$OUT" "$BUCKET" --delete --exclude index.html --exclude questions.md
+for file in index.html questions.md; do
+  aws s3 cp "$OUT/$file" "$BUCKET$file" --cache-control no-cache
+done
