@@ -6,41 +6,41 @@ Context for coding agents. What the app does, how to run and deploy it: [README.
 
 ## Stack
 
-| Part | Choice |
-|---|---|
-| Framework | Angular 22: standalone, zoneless, OnPush (default), signals |
-| Language | TypeScript 6, strict |
-| Tests | Vitest with jsdom (`@angular/build:unit-test`) |
-| Lint, format | angular-eslint, Prettier |
-| Hosting | Static files on S3 (`aws-deploy.sh`) |
+| Part         | Choice                                                      |
+| ------------ | ----------------------------------------------------------- |
+| Framework    | Angular 22: standalone, zoneless, OnPush (default), signals |
+| Language     | TypeScript 6, strict                                        |
+| Tests        | Vitest with jsdom (`@angular/build:unit-test`)              |
+| Lint, format | angular-eslint, Prettier                                    |
+| Hosting      | Static files on S3 (`aws-deploy.sh`)                        |
 
 No router, no backend, no UI library. UI text and questions are German; code is English.
 
 ## Commands
 
-| Command | Does |
-|---|---|
-| `npm start` | Dev server on port 4200 |
-| `npm test` | Unit tests, single run |
-| `npm run lint` | ESLint and Prettier check |
-| `npm run format` | Apply Prettier |
-| `npm run build` | Production build to `dist/` |
+| Command          | Does                        |
+| ---------------- | --------------------------- |
+| `npm start`      | Dev server on port 4200     |
+| `npm test`       | Unit tests, single run      |
+| `npm run lint`   | ESLint and Prettier check   |
+| `npm run format` | Apply Prettier              |
+| `npm run build`  | Production build to `dist/` |
 
 Run test, lint and build before claiming a change works.
 
 ## Structure
 
-| File in `src/app/` | Purpose |
-|---|---|
-| `quiz/models.ts` | Catalogue and state types |
-| `quiz/catalogue-parser.ts` | Markdown to catalogue, content hash |
-| `quiz/catalogue-loader.service.ts` | Fetches `questions.md` |
-| `quiz/quiz-state.ts` | Pure state transitions; all game rules |
-| `quiz/state-storage.service.ts` | Reads and writes `localStorage` |
-| `quiz/quiz.store.ts` | Signal store: loading, derived values, actions |
-| `app.component.*` | Page layout, navigation, reset |
-| `catalogue-item/` | One category; presentational (inputs and outputs only) |
-| `click-throttle.directive.ts` | `(appThrottleClick)` output |
+| File in `src/app/`                 | Purpose                                                |
+| ---------------------------------- | ------------------------------------------------------ |
+| `quiz/models.ts`                   | Catalogue and state types                              |
+| `quiz/catalogue-parser.ts`         | Markdown to catalogue, content hash                    |
+| `quiz/catalogue-loader.service.ts` | Fetches `questions.md`                                 |
+| `quiz/quiz-state.ts`               | Pure state transitions; all game rules                 |
+| `quiz/state-storage.service.ts`    | Reads and writes `localStorage`                        |
+| `quiz/quiz.store.ts`               | Signal store: loading, derived values, actions         |
+| `app.component.*`                  | Page layout, navigation, reset                         |
+| `catalogue-item/`                  | One category; presentational (inputs and outputs only) |
+| `click-throttle.directive.ts`      | `(appThrottleClick)` output                            |
 
 Data flows one way: component → store action → `quiz-state` function → new state → saved.
 
